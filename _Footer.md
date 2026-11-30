@@ -1,0 +1,1 @@
+[Contract Builder](https://github.com/Poodmund/ContractBuilder) · [Report an issue](https://github.com/Poodmund/ContractBuilder/issues) · Contracts made with the Contract Builder need only [Contract Configurator](https://github.com/KSP-RO/ContractConfigurator) to play.
