@@ -2,11 +2,10 @@
 
 The Contract Builder uses the Mission Builder's editor, but a **contract** is not a **mission**:
 
-- A mission is a story that runs while you play it.
-- A contract is a checklist that Contract Configurator keeps up to date in the background.
+- A mission is a self-contained scenario/story that runs while you play it.
+- A contract is a **Career mode** checklist that Contract Configurator keeps up to date in the background.
 
-The export translates one into the other. This page explains the rules of that translation, so you can predict
-what your graph will become.
+The export translates one into the other. This page explains the rules of that translation, so you can predict what your graph will become.
 
 ---
 
@@ -19,8 +18,8 @@ what your graph will become.
 | **Objective** | Something the player must achieve | Usually | Orbit, Landed Vessel, Science Experiment |
 | **Action / effect** | Something that **happens** | Placed in the flow | Spawn Kerbal, Change Funds, Message Inbox, Unlock Part |
 
-Objectives become the contract's **parameters**: the lines with tick boxes in the player's contract window.
-Actions become **behaviours**: things Contract Configurator does at a given moment.
+- Objectives become the contract's **parameters**: the lines with tick boxes in the player's contract window. 
+- Actions become **behaviours**: things Contract Configurator does at a given moment.
 
 ## Reading the graph
 
@@ -32,10 +31,7 @@ Actions become **behaviours**: things Contract Configurator does at a given mome
 
 This becomes three objectives that must be completed **in order**.
 
-**Passed steps stay passed.** Every step of a chain except the last **locks** once it completes, as in the Mission
-Builder. Landing and then taking off to fly home doesn't undo "Landed". If a step really must stay true until the
-end, dock an [Objective Options](Nodes-Contract-Setup#objective-options) node onto it and set **Once complete** to
-**Keep updating**.
+**Passed steps stay passed.** Every step of a chain except the last **locks** once it completes, similar to node behaviour in the Mission Builder. Landing and then taking off to fly home doesn't undo "Landed". If a step really must stay true until the end, dock an [Objective Options](Nodes-Contract-Setup#objective-options) node onto it and set **Once complete** to **Keep updating**. This is useful when you need more than 1 objective to be met simultaneously i.e., speed and altitude.
 
 ### Several arrows out of one node mean "one of these paths"
 
@@ -49,8 +45,7 @@ Without a logic group, branching arrows mean **any one** of the paths completes 
 
 ### Logic groups: "in any order", "N of these", "none of these"
 
-The **All Of**, **Any Of**, **At Least N** and **At Most N** nodes (Utility category) start branches that **rejoin**
-at one shared next node:
+The **All Of**, **Any Of**, **At Least N** and **At Most N** nodes (Utility category) start branches that **rejoin** at one shared next node:
 
 ```
                   ┌──▶ [Science: Crew Report] ──────────┐
@@ -71,7 +66,7 @@ An objective that isn't connected to anything, or is docked to Start, is active 
 completed **at any time, by any vessel**, independently of the main flow. Good for side tasks ("also plant a flag
 somewhere") or, with Objective Options → **Optional**, for bonus objectives.
 
-### Docking
+### Docking (docking nodes, not vessels!)
 
 Drag a node onto another node and it docks underneath. Docking means different things depending on what's docked:
 
@@ -95,20 +90,16 @@ Where you put an action node decides **when** it fires:
 | On (or after) a **Success** end node | When the contract **succeeds** |
 | On (or after) a **Fail** end node | When the contract **fails** |
 
-Some effects have their own rules: Unlock Part and Unlock Tech only ever happen when the contract completes, and
-Remove Kerbal happens when the contract ends. Each node's page says so.
+Some effects have their own rules: Unlock Part and Unlock Tech only ever happen when the contract completes, and Remove Kerbal happens when the contract ends.
 
 ## End nodes, success and failure
 
 Any node can be made an **end node** in its node settings, ending the contract with **Success** or **Fail**.
 
-- **Success**: reaching it completes the contract. A contract whose last node has no arrows onward also succeeds
-  when that node completes.
-- **Fail**: a branch that can only lead to a Fail end node becomes a **contract-wide failure condition**. A typical
-  one is Start → **Kerbal Killed** (marked Fail): "if this Kerbal dies, the contract fails".
+- **Success**: reaching it completes the objective chain/contract. A contract whose last node has no arrows onward also succeeds when that node completes.
+- **Fail**: a branch that can only lead to a Fail end node becomes a **contract-wide failure condition**. A typical one is Start → **Kerbal Killed** (marked Fail): "if this Kerbal dies, the contract fails".
 
-Failure branches must start with a node holding **one** test, followed only by action nodes. See
-[Failure, Timing and Limits](Advanced-Failure-and-Timing).
+Failure branches must start with a node holding **one** test, followed only by action nodes. See [Failure, Timing and Limits](Advanced-Failure-and-Timing).
 
 ## Which vessel is an objective about?
 
@@ -126,10 +117,7 @@ This is the area with the most depth; [Vessel Tracking](Advanced-Vessel-Tracking
 
 ## How requirements work
 
-Requirement nodes (**Requires: ...**) are checked **when Contract Configurator decides whether to offer** the
-contract. All of them must be met, unless you group them with a **Requirement Group** (all / any / at least N /
-at most N). By default most are **not** re-checked after the contract is accepted; each requirement's
-**Check while active** setting changes that. See [Requirements](Nodes-Requirements).
+Requirement nodes (**Requires: ...**) are checked **when Contract Configurator decides whether to offer** the contract. All of them must be met, unless you group them with a **Requirement Group** (all / any / at least N / at most N). By default most are **not** re-checked after the contract is accepted; each requirement's **Check while active** setting changes that. See [Requirements](Nodes-Requirements).
 
 ## What the player sees
 
@@ -142,18 +130,16 @@ at most N). By default most are **not** re-checked after the contract is accepte
 | Objective Options → Notes | Extra text under the objective |
 | Contract Settings → Synopsis | One-line summary under the title (auto-generated if empty) |
 
-> 📷 **Screenshot – `concepts-editor-vs-ingame.png`:** Side by side: a small graph in the editor (an All Of with two
-> branches, then Return Home), and the same contract's objective list in the in-game contract window.
+![Side by side: a small graph in the editor (an All Of with two branches, then Return Home), and the same contract's objective list in the in-game contract window.](images/concepts-editor-vs-ingame.png)
 
 ## Things a contract can't do
 
-Some Mission Builder ideas have no contract equivalent. The Validation Report tells you when you hit one.
+Some Mission Builder ideas have no contract equivalent and therefore can't be represented in the Contract Builder. The Validation Report tells you when you hit one.
 
 - **Loops**: arrows leading back to an earlier node. Contract objectives can't repeat.
 - **Objectives docked to anything but Start.**
 - **Score**: Mission Score, Accuracy and Score Modifier nodes are dropped.
 - **"Less than" time tests** outside a failure branch (use a [Countdown](Nodes-Logic-and-Flow#countdown) instead).
-- **Spawning vessels on the launch pad or runway**, and **spawning Kerbals part-way through** (spawning at the
-  start is fine).
+- **Spawning vessels on the launch pad or runway**, and **spawning Kerbals part-way through** (spawning at the start is fine).
 
 Nodes that can't be exported at all are hidden from the sidebar.
