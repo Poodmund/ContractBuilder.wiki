@@ -14,6 +14,7 @@ You need:
 | SCANsat, RemoteTech, Kerbalism (optional) | Each adds its own category of nodes |
 
 **Recommended:** Install via CKAN. CKAN also prompts users to install the dependencies.
+
 Manual: Copy the `ContractBuilder` folder from the release .zip into your KSP `GameData` folder, alongside the mods above. 
 
 ## 2. Open the Contract Builder
@@ -22,7 +23,7 @@ On the main menu, click **Contract Builder**, just under **Mission Builder**. If
 
 ![The KSP main menu with the Contract Builder button highlighted, directly under Mission Builder](images/start-main-menu.png)
 
-You'll be asked to create a new contract or open an existing one. The **Open** dialog has two tabs:
+You'll be taken to the Contract Builder where you can create a new contract or open an existing one. The **Open** dialog has two tabs:
 
 - **My Contracts**: your own projects, saved in `<KSP>\ContractBuilder\` (separate from the Mission Builder's `Missions\` folder).
 - **Example Templates**: 48 ready-made contracts that ship with the mod. Open one to see how it's built. Saving it creates your own copy under My Contracts; the template itself never changes.
@@ -100,10 +101,10 @@ Type the contract's name in the **title field** at the top of the editor, then p
 The contract is written to:
 
 ```
-GameData\ContractBuilder\Contracts\<Name>\<Name>.cfg        the contract
-GameData\ContractBuilder\Contracts\<Name>\export-report.txt what was dropped or approximated
-GameData\ContractBuilder\Contracts\<Name>\Ships\            craft for any Spawn Vessel nodes
-GameData\ContractBuilder\Contracts\CB_ContractGroup.cfg     the contract group (shared by your contracts)
+GameData\ContractBuilder\Contracts\<Name>\<Name>.cfg          the contract
+GameData\ContractBuilder\Contracts\<Name>\export-report.txt   what was dropped or approximated
+GameData\ContractBuilder\Contracts\<Name>\Ships\              craft for any Spawn Vessel nodes
+GameData\ContractBuilder\Contracts\CB_ContractGroup.cfg       the contract group (shared by your contracts)
 ```
 
 The contract's internal name is `CB_` plus the title without spaces or punctuation (e.g. "Mun Flag Run" becomes `CB_MunFlagRun`). Other contracts refer to it by this name.
@@ -114,8 +115,8 @@ The contract's internal name is `CB_` plus the title without spaces or punctuati
 
 1. Load a **Career** save (contracts only exist in Career mode).
 2. Make sure the contract's requirements are met. If you added **Requires:** nodes, the contract won't be offered until they are.
-3. Open **Mission Control**. Contract Configurator offers contracts over time, so if yours isn't there yet, time-warp a little or decline a few other offers.
-4. Press **Alt+F10** to open **Contract Configurator's debug window**. It lists every contract type, shows load errors, and tells you which requirements are or aren't met.
+3. Press **Alt+F10** to open **Contract Configurator's debug window**. It lists every contract type, shows load errors, and tells you which requirements are or aren't met.
+4. Open **Mission Control**. Contract Configurator offers contracts over time, so if yours isn't there yet, time-warp a little or decline a few other offers.
 
 ![Contract Configurator's Alt+F10 debug window with a CB_ contract expanded, showing its requirements (one met, one not met).](images/start-cc-debug.png)
 
