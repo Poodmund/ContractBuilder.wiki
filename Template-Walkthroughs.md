@@ -1,11 +1,8 @@
 # Template Walkthroughs
 
-The Contract Builder ships with **48 example templates** (Open → **Example Templates**). Each is a complete contract
-you can open, study, export and play. Saving one makes **your own copy** under My Contracts; the template itself never
-changes, so experiment freely.
+The Contract Builder ships with **48 example templates** (Open → **Example Templates**). Each is a complete contract you can open, study, export and play. Saving one makes **your own copy** under My Contracts; the template itself never changes, so experiment freely.
 
-This page walks through the templates that teach the most, roughly from simple to advanced, and ends with a table of
-all 48.
+This page walks through the templates that teach the most, roughly from simple to advanced, and ends with a table of all 48.
 
 > **Templates for mods** (SCANsat, RemoteTech, Kerbalism) are only listed when that mod is installed.
 
@@ -30,15 +27,11 @@ Start ──► Reach the Mun ──► Orbit the Mun ──► Land on the Mun 
 Requires: Body Milestone (Orbit, Kerbin)        ← not connected to anything
 ```
 
-- Each arrow is "and then". Once a step is done it **locks**, so leaving orbit to land doesn't undo "Orbit the Mun",
-  and taking off doesn't undo the landing.
-- The **Objective Options** node is *docked* onto "Orbit the Mun" to give that step its own text ("Enter a stable
-  orbit around the Mun") and its own payout.
-- The **requirement** isn't connected to anything: requirements apply to the whole contract, deciding when it's
-  offered.
+- Each arrow is "and then". Once a step is done it **locks**, so leaving orbit to land doesn't undo "Orbit the Mun", and taking off doesn't undo the landing.
+- The **Objective Options** node is *docked* onto "Orbit the Mun" to give that step its own text ("Enter a stable orbit around the Mun") and its own payout.
+- The **requirement** isn't connected to anything: requirements apply to the whole contract, deciding when it's offered.
 
-**Try:** dock a second Objective Options onto "Land on the Mun" with a completion message, then export and check the
-`.cfg` to see both.
+**Try:** dock a second Objective Options onto "Land on the Mun" with a completion message, then export and check the `.cfg` to see both.
 
 ---
 
@@ -53,28 +46,22 @@ Start ──► Orbit Kerbin ──► All Of (same vessel) ──┬─► Fly 
                                                   └─► Fly Past Eeloo ─┘
 ```
 
-- **All Of** = every branch, in any order. All branches **rejoin** at one node (Return Home), which comes after the
-  group.
-- **Same vessel for all** (on): one vessel must do every flyby. With it off, different vessels could do different
-  flybys. (Return Home is set to Active Vessel, so any vessel coming home counts; to insist on the same one, use a
-  Contract Vessel, as explained in [Vessel Tracking](Advanced-Vessel-Tracking).)
+- **All Of** = every branch, in any order. All branches **rejoin** at one node (Return Home), which comes after the group.
+- **Same vessel for all** (on): one vessel must do every flyby. With it off, different vessels could do different flybys. (Return Home is set to Active Vessel, so any vessel coming home counts; to insist on the same one, use a Contract Vessel, as explained in [Vessel Tracking](Advanced-Vessel-Tracking).)
 - The requirement *Body Milestone: Orbit Jool* keeps it from being offered too early.
 
 > 📷 **Screenshot – `walk-grand-tour.png`:** The Grand Tour graph showing the All Of node fanning out to six SOI
 > Reached nodes that rejoin at Return Home.
 
-**Related:** [Logic groups](Nodes-Logic-and-Flow#the-logic-groups),
-[Vessel Tracking](Advanced-Vessel-Tracking)
+**Related:** [Logic groups](Nodes-Logic-and-Flow#the-logic-groups), [Vessel Tracking](Advanced-Vessel-Tracking)
 
 ---
 
 ## Kerbin CommSat Network: contract vessels and orbit slots
 
-**Teaches:** **Contract Vessel** nodes, **Orbit Slot**, and **nested All Of groups**: the standard pattern for
-"build N separate things".
+**Teaches:** **Contract Vessel** nodes, **Orbit Slot**, and **nested All Of groups**: the standard pattern for "build N separate things".
 
-**The problem:** "put three relay satellites in orbit" with just objectives would let **one** satellite count three
-times. The solution is to give each satellite a name.
+**The problem:** "put three relay satellites in orbit" with just objectives would let **one** satellite count three times. The solution is to give each satellite a name.
 
 ```
 Contract Vessel: CommSat I     Contract Vessel: CommSat II     Contract Vessel: CommSat III
@@ -82,30 +69,23 @@ Contract Vessel: CommSat I     Contract Vessel: CommSat II     Contract Vessel: 
 Start ──► All Of (Same vessel OFF) ──┬─► All Of "CommSat I"  (same vessel) ─┬─► CommSat I in Its Slot (0°)    ─┐
                                      │                                      ├─► CommSat I Relay Antenna       ─┤
                                      │                                      └─► CommSat I Set as a Relay      ─┤
-                                     ├─► All Of "CommSat II" (same vessel) ─► ... slot at 120° ...            ─┼─► Message Inbox
+                                     ├─► All Of "CommSat II" (same vessel)  ─► ... slot at 120° ...           ─┼─► Message Inbox
                                      └─► All Of "CommSat III" (same vessel) ─► ... slot at 240° ...           ─┘   "Network complete"
 ```
 
-- Three **Contract Vessel** nodes (CommSat I, II, III), not connected to anything. Each satellite's three objectives
-  pick **Contract vessel: CommSat N** in their vessel picker.
+- Three **Contract Vessel** nodes (CommSat I, II, III), not connected to anything. Each satellite's three objectives pick **Contract vessel: CommSat N** in their vessel picker.
 - *Different from the other contract vessels* (on by default) stops one craft being two satellites.
-- Each satellite's objectives sit in their own **All Of (same vessel)** group, so the slot, antenna and type must be
-  one craft. The **outer All Of** has *Same vessel* **off**, since the three groups are *different* vessels, launched
-  in any order.
-- **Orbit Slot**: 180-minute period (about 1,586 km), ±25 km, phases 0°, 120°, 240°, ±5°. Each slot spawns a marker
-  the player can target in the map view.
+- Each satellite's objectives sit in their own **All Of (same vessel)** group, so the slot, antenna and type must be one craft. The **outer All Of** has *Same vessel* **off**, since the three groups are *different* vessels, launched in any order.
+- **Orbit Slot**: 180-minute period (about 1,586 km), ±25 km, phases 0°, 120°, 240°, ±5°. Each slot spawns a marker the player can target in the map view.
 
-> 📷 **Screenshot – `walk-commsat-graph.png`:** The full CommSat graph: the outer All Of, the three inner All Of
-> groups, and the three Contract Vessel nodes on the left.
+> 📷 **Screenshot – `walk-commsat-graph.png`:** The full CommSat graph: the outer All Of, the three inner All Of groups, and the three Contract Vessel nodes on the left.
 
-> 📷 **Screenshot – `walk-commsat-ingame.png`:** In game, the contract in the Contracts app with CommSat I completed
-> and CommSat II partially done.
+> 📷 **Screenshot – `walk-commsat-ingame.png`:** In game, the contract in the Contracts app with CommSat I completed and CommSat II partially done.
 
 **Variations:**
 
-- *RemoteTech - Three-Satellite Network* is the same structure with RemoteTech objectives, plus
-  **Connected to Vessel** linking CommSat II to I and III to II.
-- For a two-satellite contract, delete one Contract Vessel and its group, and set phases 0° and 180°.
+- *RemoteTech - Three-Satellite Network* is the same structure with RemoteTech objectives, plus **Connected to Vessel** linking CommSat II to I and III to II.
+- For a four-satellite contract, add one Contract Vessel and its group, and set phases 0°, 90°, 180°, and 270°.
 
 ---
 
@@ -113,28 +93,23 @@ Start ──► All Of (Same vessel OFF) ──┬─► All Of "CommSat I"  (sa
 
 **Teaches:** a follow-up contract about a vessel from an earlier contract.
 
-**Kerbin Station Core** has a Contract Vessel *Kerbin Station* (Identified by: **This contract**) and an All Of (same
-vessel) of: New Vessel, Room for 6 Crew, 2 Docking Ports, Orbit Kerbin (150-500 km), Set as a Station. When the
-contract completes, Contract Configurator remembers which vessel is *Kerbin Station*.
+**Kerbin Station Core** has a Contract Vessel *Kerbin Station* (Identified by: **This contract**) and an All Of (same vessel) of: New Vessel, Room for 6 Crew, 2 Docking Ports, Orbit Kerbin (150-500 km), Set as a Station. When the contract completes, Contract Configurator remembers which vessel is *Kerbin Station*.
 
 **Kerbin Station Resupply** (repeatable) has:
 
-- Contract Vessel *Kerbin Station*, Identified by **An earlier contract**: this contract is only offered **while that
-  vessel exists**.
+- Contract Vessel *Kerbin Station*, Identified by **An earlier contract**: this contract is only offered **while that vessel exists**.
 - Contract Vessel *Supply Ship* (This contract).
 - All Of (same vessel, Supply Ship): New Vessel, Carry 200 Monopropellant.
 - Then **Test Distance**: from *Supply Ship* to *Kerbin Station*, closer than 200 m.
 
 ```
 Start ──► All Of (Supply Ship) ──┬─► New Vessel           ─┐
-                                 └─► Carry 200 Monoprop    ─┴─► Rendezvous with Kerbin Station (< 200 m)
+                                 └─► Carry 200 Monoprop   ─┴─► Rendezvous with Kerbin Station (< 200 m)
 ```
 
-**Good to know:** the name must match **exactly** in both contracts. If the station is destroyed, Resupply stops being
-offered.
+**Good to know:** the name must match **exactly** in both contracts. If the station is destroyed, Resupply stops being offered.
 
-**Related:** [Contract Vessel](Nodes-Contract-Setup#contract-vessel),
-[Contract Chains](Advanced-Contract-Chains)
+**Related:** [Contract Vessel](Nodes-Contract-Setup#contract-vessel), [Contract Chains](Advanced-Contract-Chains)
 
 ---
 
@@ -142,12 +117,9 @@ offered.
 
 **Teaches:** **Contract Variable** with a body preset, **Use Variables**, `@/name` in texts, and the generic title.
 
-- A **Contract Variable** `target`: Body, preset **Orbited, not landed on**, uniqueness **Not while active** (so two
-  offers don't pick the same body). Generic text: *an uncharted world*.
-- **Landed Vessel** (body set to the Mun in the editor), with **Use Variables** docked onto it: body variable
-  `@/target`. The export replaces the Mun with the variable.
-- The contract's title is `Uncharted Landing: @/target` and the description and synopsis use `@/target`. In game the
-  player sees "Uncharted Landing: Duna".
+- A **Contract Variable** `target`: Body, preset **Orbited, not landed on**, uniqueness **Not while active** (so two offers don't pick the same body). Generic text: *an uncharted world*.
+- **Landed Vessel** (body set to the Mun in the editor), with **Use Variables** docked onto it: body variable `@/target`. The export replaces the Mun with the variable.
+- The contract's title is `Uncharted Landing: @/target` and the description and synopsis use `@/target`. In game the player sees "Uncharted Landing: Duna" (if Duna was an eligible option for contract generation).
 - Contract Settings' target body is `@/target`, so the agency and rewards scale with the picked body.
 
 ```
@@ -157,28 +129,19 @@ Start ──► Land on @/target ──► Return Home
           [Use Variables: body = @/target]
 ```
 
-**Why a generic title?** Contract Configurator needs a fixed title for when the variable can't be worked out (for
-example, no body qualifies yet). The Contract Builder fills it in for you from the generic text; you can override it in
-Contract Settings.
+**Why a generic title?** Contract Configurator needs a fixed title for when the variable can't be worked out (for example, no body qualifies yet). The Contract Builder fills it in for you from the generic text; you can override it in Contract Settings.
 
-> 📷 **Screenshot – `walk-uncharted-variable.png`:** The Contract Variable pane for `target` (Body, Preset, Orbited
-> not landed on) next to the Use Variables node docked onto the landing.
+> 📷 **Screenshot – `walk-uncharted-variable.png`:** The Contract Variable pane for `target` (Body, Preset, Orbited not landed on) next to the Use Variables node docked onto the landing.
 
-**Related:** [Contract Variable](Nodes-Contract-Setup#contract-variable),
-[Use Variables](Nodes-Contract-Setup#use-variables),
-[Variables and Expressions](Advanced-Variables-and-Expressions)
+**Related:** [Contract Variable](Nodes-Contract-Setup#contract-variable), [Use Variables](Nodes-Contract-Setup#use-variables), [Variables and Expressions](Advanced-Variables-and-Expressions)
 
 ---
 
 ## Biome Field Report and Moon Flyby: more variables
 
-**Biome Field Report:** a **Biome** variable `site` (preset **With science left**, on Kerbin). A Science Experiment
-(crew report, landed on Kerbin) has **Use Variables** docked: biome `@/site`. The title is
-`Biome Field Report: @/site`.
+**Biome Field Report:** a **Biome** variable `site` (preset **With science left**, on Kerbin). A Science Experiment (crew report, landed on Kerbin) has **Use Variables** docked: biome `@/site`. The title is `Biome Field Report: @/site`.
 
-**Moon Flyby:** a variable `moon` set to **One contract each** with the values `Mun, Minmus`. One project becomes
-**two contracts**, "Moon Flyby: Mun" and "Moon Flyby: Minmus", each offered and completed separately. SOI Reached has
-Use Variables: body `@/moon`.
+**Moon Flyby:** a variable `moon` set to **One contract each** with the values `Mun, Minmus`. One project becomes **two contracts**, "Moon Flyby: Mun" and "Moon Flyby: Minmus", each offered and completed separately. SOI Reached has Use Variables: body `@/moon`.
 
 > 📷 **Screenshot – `walk-moon-flyby-mc.png`:** Mission Control offering both Moon Flyby contracts at once.
 
@@ -196,8 +159,7 @@ Start ──► Polar Orbit of Kerbin ──► Change Counter (weatherSatellite
 Requires: Counter  weatherSatellites  Below 3
 ```
 
-Every time the orbit is reached, `weatherSatellites` goes up by 1. Once it reaches 3, the contract is no longer
-offered.
+Every time the orbit is reached, `weatherSatellites` goes up by 1. Once it reaches 3, the contract is no longer offered.
 
 **Weather Network Bonus:**
 
@@ -207,15 +169,11 @@ Start ──► Relay in Keostationary Orbit ──► A Relay Antenna
 Requires: Counter  weatherSatellites  At least 3
 ```
 
-It appears once three satellites are up, without referring to the Weather Satellite contract at all. Any contract
-(yours or someone else's) could add to the same counter.
+It appears once three satellites are up, without referring to the Weather Satellite contract at all. Any contract (yours or someone else's) could add to the same counter.
 
-> 📷 **Screenshot – `walk-weather-counter.png`:** The Change Counter node's pane (weatherSatellites, Add, 1) beside the
-> Requires: Counter pane (weatherSatellites, Below, 3).
+> 📷 **Screenshot – `walk-weather-counter.png`:** The Change Counter node's pane (weatherSatellites, Add, 1) beside the Requires: Counter pane (weatherSatellites, Below, 3).
 
-**Related:** [Change Counter](Nodes-Actions-and-Effects#change-counter),
-[Requires: Counter](Nodes-Requirements#requires-counter),
-[Contract Chains](Advanced-Contract-Chains)
+**Related:** [Change Counter](Nodes-Actions-and-Effects#change-counter), [Requires: Counter](Nodes-Requirements#requires-counter), [Contract Chains](Advanced-Contract-Chains)
 
 ---
 
@@ -224,10 +182,8 @@ It appears once three satellites are up, without referring to the Weather Satell
 **Teaches:** Spawn Kerbal, Contract Kerbals, Kerbal Recovery.
 
 - *Lodrin Kerman* is added to the Start node's **Contract Kerbals** roster.
-- **Spawn Kerbal** (Lodrin, **Stranded**, 120 km orbit) is connected straight after Start, so Lodrin appears when the
-  contract is accepted.
-- **Kerbal Recovery** (Lodrin): bring them home. Being *stranded*, Lodrin isn't the player's to control until picked
-  up, and joins the crew once recovered.
+- **Spawn Kerbal** (Lodrin, **Stranded**, 120 km orbit) is connected straight after Start, so Lodrin appears when the contract is accepted.
+- **Kerbal Recovery** (Lodrin): bring them home. Being *stranded*, Lodrin isn't the player's to control until picked up, and joins the crew once recovered.
 
 ```
 Start ──► Spawn Kerbal: Lodrin (stranded, orbit) ──► Bring Lodrin Home (Kerbal Recovery)
@@ -237,11 +193,9 @@ Start ──► Spawn Kerbal: Lodrin (stranded, orbit) ──► Bring Lodrin Ho
 
 ## Mun Rescue Expedition: the showcase
 
-The most complex template, and a good reference for combining everything. **Jedmund Kerman** has crashed somewhere
-within about 10 km of 2° N, 25° E on the Mun.
+The most complex template, and a good reference for combining everything. **Jedmund Kerman** has crashed somewhere within about 10 km of 2° N, 25° E on the Mun.
 
-> 📷 **Screenshot – `walk-mun-rescue-full.png`:** The whole Mun Rescue Expedition graph, zoomed out, with the four
-> stages (launch check, landing, work on the Mun, return) visible from left to right.
+> 📷 **Screenshot – `walk-mun-rescue-full.png`:** The whole Mun Rescue Expedition graph, zoomed out, with the four stages (launch check, landing, work on the Mun, return) visible from left to right.
 
 ### The setup (unconnected nodes)
 
@@ -284,10 +238,8 @@ All Of "Work on the Mun" (same vessel)
                      ──► all rejoin at ──► Return to Kerbin
 ```
 
-- **Branches can be chains**: "Reach Jedmund → Jedmund Aboard" is a two-step branch. The group is done when every
-  branch has reached its end.
-- The two **Go to** nodes have placeholder spots (2° N, 25° E); **Use Variables** replaces them with the random
-  ones, and the player sees waypoints.
+- **Branches can be chains**: "Reach Jedmund → Jedmund Aboard" is a two-step branch. The group is done when every branch has reached its end.
+- The two **Go to** nodes have placeholder spots (2° N, 25° E); **Use Variables** replaces them with the random ones, and the player sees waypoints.
 - **Objective Options** give individual steps their own rewards and completion messages.
 
 ### Stage 3: home
@@ -298,16 +250,12 @@ Return to Kerbin ──► Recover Jedmund on Kerbin ──► Change Counter (m
 
 ### The extras
 
-- **Optional bonus:** *Plant a Flag on the Mun*, **unconnected** (any time, any vessel), with Objective Options
-  → **Optional**, +15,000 funds.
-- **Failure condition:** Start → *Jedmund Killed* (Kerbal Killed), marked as a **Fail** end node. If Jedmund dies at
-  any point, the contract fails.
+- **Optional bonus:** *Plant a Flag on the Mun*, **unconnected** (any time, any vessel), with Objective Options → **Optional**, +15,000 funds.
+- **Failure condition:** Start → *Jedmund Killed* (Kerbal Killed), marked as a **Fail** end node. If Jedmund dies at any point, the contract fails.
 
-> 📷 **Screenshot – `walk-mun-rescue-ingame.png`:** In flight on the Mun, the contract's objective list with "Reach
-> Jedmund" done and the waypoint for the science site visible on the surface.
+> 📷 **Screenshot – `walk-mun-rescue-ingame.png`:** In flight on the Mun, the contract's objective list with "Reach Jedmund" done and the waypoint for the science site visible on the surface.
 
-**Make it yours:** change the crash site, swap the drill for a Kerbalism greenhouse, add a Countdown for "Jedmund's
-oxygen runs out in 30 days", or add a Requires: Counter so a second rescue is only offered after `munRescues` is 1.
+**Make it yours:** change the crash site, swap the drill for a Kerbalism greenhouse, add a Countdown for "Jedmund's oxygen runs out in 30 days", or add a Requires: Counter so a second rescue is only offered after `munRescues` is 1.
 
 ---
 
@@ -315,51 +263,51 @@ oxygen runs out in 30 days", or add a Requires: Counter so a second rescue is on
 
 | Template | What it shows |
 |---|---|
-| Explore Kerbin | A simple chain: reach space (sub-orbital), orbit, return home |
-| Explore the Mun | Chain, requirement, Objective Options |
-| Plant a Flag on Minmus | Plant Flag |
-| Mun Surface Science | Science Experiment |
-| Kerbin Molniya Satellite | Reach Generated Orbit, All Of (new vessel, antenna, batteries) |
-| Mun Orbital Station | An All Of build list: seats, docking port, orbit, vessel type |
-| Minmus Outpost | The same for a landed base |
-| Mun Flyby Tour | Carry Passengers (3 tourists), SOI Reached |
-| Rescue from Kerbin Orbit | Spawn Kerbal (stranded), Kerbal Recovery |
-| Minmus Ore Delivery | Vessel Has Resource, chains |
-| Grand Tour | All Of, same vessel |
-| Recover a Lost Probe | Spawn Vessel, Vessel Recovery |
-| Part Test - Flea | Part Test |
-| SCANsat - Kerbin Altimetry Survey | Scan Coverage, Requires: SCANsat Coverage |
-| SCANsat - Duna Survey | Several scans, Requirement Group (Any Of) |
-| SCANsat - Eve High-Res Survey | High-resolution scans |
-| RemoteTech - Kerbin Relay Network | Network Coverage, Requires: RemoteTech Coverage |
-| RemoteTech - Mun Relay Satellite | Has Antenna, KSC Connection, inverted Active Range |
-| RemoteTech - Duna Probe Uplink | Signal Delay |
-| First Tourist Orbit | Carry Passengers |
-| Space Hotel | A big All Of build list |
-| Keostationary Orbit | Reach Orbit with Ap/Pe limits, Vessel Type |
+| Biome Field Report | Biome variable |
 | Buoyancy Test | Vessel Has Parts by category, Splashed Vessel |
-| First Flight | Flying and Landed Vessel, Award Experience |
 | Coast Guard Rescue | A stranded Kerbal splashed down, a 1-day deadline |
 | Crewed Mun Exploration | An inverted Body Milestone ("until a crew has returned") |
-| Kerbin Beach Biome Study | Biome science, All Of with *Same vessel* off, per-step rewards |
+| Explore Kerbin | A simple chain: reach space (sub-orbital), orbit, return home |
+| Explore the Mun | Chain, requirement, Objective Options |
+| First Flight | Flying and Landed Vessel, Award Experience |
+| First Tourist Orbit | Carry Passengers |
+| Grand Tour | All Of, same vessel |
 | Inner Planets Landing Tour | Landings in either order with one crewed vessel |
-| Kerbin CommSat Network | Contract Vessels, Orbit Slot, nested All Of |
-| RemoteTech - Three-Satellite Network | The same with RemoteTech links |
-| Kerbin Station Core | A Contract Vessel other contracts can use |
-| Kerbin Station Resupply | An earlier contract's vessel, Test Distance |
 | Island Airfield Landing | Visit Location (known place) |
-| Mun Site Survey | Visit Location (random spot on a body) |
 | KSC Aerial Survey | Visit Location (random spots near a place) |
 | KSC Flyover | Fly Through, Go to |
-| Uncharted Landing | Body variable, Use Variables |
-| Biome Field Report | Biome variable |
-| Moon Flyby | One contract each |
-| Weather Satellite | Change Counter |
-| Weather Network Bonus | Requires: Counter |
-| Kerbalism - Thirty Days in Orbit | Supplies, Crewed Stay |
-| Kerbalism - Radiation Belt | Radiation Zone |
+| Keostationary Orbit | Reach Orbit with Ap/Pe limits, Vessel Type |
 | Kerbalism - Beyond the Heliopause | Radiation Zone (heliopause) |
+| Kerbalism - Mun Expedition | Supplies, landed stay |
 | Kerbalism - Orbital Greenhouse | Has Facility |
 | Kerbalism - Orbital Laboratory | Has Facility, 2 crew |
-| Kerbalism - Mun Expedition | Supplies, landed stay |
-| Mun Rescue Expedition | Almost everything |
+| Kerbalism - Radiation Belt | Radiation Zone |
+| Kerbalism - Thirty Days in Orbit | Supplies, Crewed Stay |
+| Kerbin Beach Biome Study | Biome science, All Of with *Same vessel* off, per-step rewards |
+| Kerbin CommSat Network | Contract Vessels, Orbit Slot, nested All Of |
+| Kerbin Molniya Satellite | Reach Generated Orbit, All Of (new vessel, antenna, batteries) |
+| Kerbin Station Core | A Contract Vessel other contracts can use |
+| Kerbin Station Resupply | An earlier contract's vessel, Test Distance |
+| Minmus Ore Delivery | Vessel Has Resource, chains |
+| Minmus Outpost | The same for a landed base |
+| Moon Flyby | One contract each |
+| Mun Flyby Tour | Carry Passengers (3 tourists), SOI Reached |
+| Mun Orbital Station | An All Of build list: seats, docking port, orbit, vessel type |
+| Mun Rescue Expedition | **Almost everything** |
+| Mun Site Survey | Visit Location (random spot on a body) |
+| Mun Surface Science | Science Experiment |
+| Part Test - Flea | Part Test |
+| Plant a Flag on Minmus | Plant Flag |
+| Recover a Lost Probe | Spawn Vessel, Vessel Recovery |
+| RemoteTech - Duna Probe Uplink | Signal Delay |
+| RemoteTech - Kerbin Relay Network | Network Coverage, Requires: RemoteTech Coverage |
+| RemoteTech - Mun Relay Satellite | Has Antenna, KSC Connection, inverted Active Range |
+| RemoteTech - Three-Satellite Network | The same with RemoteTech links |
+| Rescue from Kerbin Orbit | Spawn Kerbal (stranded), Kerbal Recovery |
+| SCANsat - Duna Survey | Several scans, Requirement Group (Any Of) |
+| SCANsat - Eve High-Res Survey | High-resolution scans |
+| SCANsat - Kerbin Altimetry Survey | Scan Coverage, Requires: SCANsat Coverage |
+| Space Hotel | A big All Of build list |
+| Uncharted Landing | Body variable, Use Variables |
+| Weather Network Bonus | Requires: Counter |
+| Weather Satellite | Change Counter |
