@@ -1,5 +1,3 @@
-# Contract Builder Wiki
-
 Contract Builder is a KSP 1.12.x mod that turns the Making History Mission Builder into an editor for Contract Configurator contracts. You lay out a contract as a flow of nodes (what the player must do, when the contract is offered, what happens along the way) and press Export. The contract is written as a Contract Configurator config and loaded straight into your running game.
 
 Contracts you make need **only Contract Configurator** to play, so you can share them or build your own contract pack. Players don't need Contract Builder installed.

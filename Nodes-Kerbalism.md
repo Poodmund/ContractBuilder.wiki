@@ -1,5 +1,3 @@
-# Kerbalism Nodes
-
 **Category: Kerbalism.** These nodes appear only when
 [Kerbalism](https://github.com/Kerbalism/Kerbalism) is installed.
 

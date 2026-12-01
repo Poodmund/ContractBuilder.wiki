@@ -1,5 +1,3 @@
-# Advanced: Vessel Tracking
-
 "Which vessel is this objective about?" is the question behind most surprising contract behaviour. This page explains
 how the Contract Builder answers it and the patterns that follow.
 

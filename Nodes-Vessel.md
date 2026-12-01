@@ -1,5 +1,3 @@
-# Vessel Nodes
-
 Objectives about **what a vessel is, carries or does**: parts, antennas, seats, type, staging, docking, recovery and
 destruction. **Category: Vessel.** Nodes marked *(CB)* are added by the Contract Builder.
 

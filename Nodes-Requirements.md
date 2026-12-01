@@ -1,5 +1,3 @@
-# Requirement Nodes
-
 **Category: Contract.** Requirements decide **when a contract is offered**. Contract Configurator only offers the
 contract while all of its requirements are met. Requirement nodes **don't need arrows**: place them anywhere on the
 canvas.

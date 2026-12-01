@@ -1,5 +1,3 @@
-# RemoteTech Nodes
-
 **Category: RemoteTech.** These nodes appear only when
 [RemoteTech](https://forum.kerbalspaceprogram.com/topic/139167-remotetech/) is installed. Contract Configurator's
 RemoteTech support is built into Contract Configurator itself. A contract that uses any of these nodes is exported to

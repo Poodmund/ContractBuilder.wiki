@@ -1,5 +1,3 @@
-# Action and Effect Nodes
-
 Nodes that **make something happen** rather than wait for the player: spawn a vessel or Kerbal, show a message, pay
 funds, unlock parts, change a counter. They're spread over several sidebar categories (Spawnable, Utility, Currency
 and Score, Kerbal, Vessel, Resources and Science); this page collects them all. Nodes marked *(CB)* are added by the

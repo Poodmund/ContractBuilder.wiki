@@ -1,5 +1,3 @@
-# Sharing Contracts
-
 Exported contracts are ordinary Contract Configurator configs. Players need **Contract Configurator** (and Harmony and
 ModuleManager, which it needs), plus **SCANsat**, **RemoteTech** or **Kerbalism** if the contract uses their nodes.
 They **don't** need the Contract Builder, Making History, or Harmony.

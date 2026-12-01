@@ -1,5 +1,3 @@
-# Advanced: Contract Chains and Progression
-
 One contract is a mission. Several contracts that unlock each other are a **programme**: a storyline, a space station
 that grows, a network that gets bigger. This page covers the tools for linking contracts and the patterns that use
 them.

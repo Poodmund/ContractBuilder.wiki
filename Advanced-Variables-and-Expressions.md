@@ -1,5 +1,3 @@
-# Advanced: Variables and Expressions
-
 Stock contracts feel fresh because they pick a **different body, biome or place** each time. Contract Builder
 contracts can do the same with **Contract Variables**, and react to the career so far with **expressions** and
 **counters**.

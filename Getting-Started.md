@@ -1,5 +1,3 @@
-# Getting Started
-
 This page takes you from installing the mod to seeing your contract in Mission Control. If you've used the Making History Mission Builder before, much of the editor will look familiar; the differences are explained as we go.
 
 ## 1. Install

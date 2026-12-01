@@ -1,5 +1,3 @@
-# Advanced: Under the Hood
-
 What the export actually produces, how to read it, and how to dig into problems. You never *need* this page to build
 contracts, but it makes you much better at debugging them, and it's the bridge to writing Contract Configurator
 configs by hand.

@@ -1,5 +1,3 @@
-# Core Concepts
-
 The Contract Builder uses the Mission Builder's editor, but a **contract** is not a **mission**:
 
 - A mission is a self-contained scenario/story that runs while you play it.

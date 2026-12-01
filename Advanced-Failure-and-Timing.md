@@ -1,5 +1,3 @@
-# Advanced: Failure, Timing and Limits
-
 Good contracts have stakes: a deadline, a Kerbal who must survive, a rule not to break. This page covers every way a
 Contract Builder contract can **fail**, every way to work with **time**, and how to express "**don't** do this".
 

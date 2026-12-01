@@ -1,5 +1,3 @@
-# Template Walkthroughs
-
 The Contract Builder ships with **48 example templates** (Open → **Example Templates**). Each is a complete contract you can open, study, export and play. Saving one makes **your own copy** under My Contracts; the template itself never changes, so experiment freely.
 
 This page walks through the templates that teach the most, roughly from simple to advanced, and ends with a table of all 48.

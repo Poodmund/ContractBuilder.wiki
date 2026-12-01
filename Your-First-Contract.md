@@ -1,5 +1,3 @@
-# Your First Contract
-
 In this tutorial you'll build **Mun Flag Run**: land on the Mun, plant a flag, and come home. It's offered once the player has orbited the Mun, pays a bonus for the flag, and sends a congratulations message at the end.
 
 Along the way you'll use the core skills for every contract: settings, requirements, a chain of objectives, per-objective rewards, an action, validation and export. It takes about 15 minutes.

@@ -1,5 +1,3 @@
-# SCANsat Nodes
-
 **Category: SCANsat.** These nodes appear only when [SCANsat](https://forum.kerbalspaceprogram.com/topic/87351-scansat/)
 is installed. Contract Configurator's SCANsat support is built into Contract Configurator itself; the player needs
 SCANsat installed too.

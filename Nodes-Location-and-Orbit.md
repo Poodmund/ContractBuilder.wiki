@@ -1,5 +1,3 @@
-# Location and Orbit Nodes
-
 Objectives about **where a vessel is**: on the ground, in the air, in orbit, at a waypoint, near another vessel.
 Most are in the **Location** category; a few stock ones (Flying Vessel) are under **Vessel**. Nodes marked *(CB)*
 are added by the Contract Builder; the others are stock Mission Builder nodes.

@@ -1,5 +1,3 @@
-# Contract Setup Nodes
-
 **Category: Contract.** These nodes describe the contract itself rather than something the player does. None of them
 use arrows. Contract Settings and Contract Group dock onto the Start node, Objective Options and Use Variables dock
 onto the node they change, and the others can go anywhere on the canvas.

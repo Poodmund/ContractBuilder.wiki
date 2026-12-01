@@ -1,5 +1,3 @@
-# Node Index
-
 Every node, A to Z. **Sidebar category** is where to find it in the editor's node list. **From**: *Stock* nodes come
 with the Mission Builder; *CB* nodes are added by the Contract Builder.
 

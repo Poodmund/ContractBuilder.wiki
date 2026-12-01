@@ -1,5 +1,3 @@
-# Troubleshooting and FAQ
-
 - [My contract doesn't appear in Mission Control](#my-contract-doesnt-appear-in-mission-control)
 - [Export errors and what they mean](#export-errors-and-what-they-mean)
 - [Warnings and notes](#warnings-and-notes)

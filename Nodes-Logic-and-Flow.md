@@ -1,5 +1,3 @@
-# Logic, Flow and Timing Nodes
-
 These nodes shape **how** the player works through the contract: order, choice, limits and time. Most are in the
 **Utility** category.
 

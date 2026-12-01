@@ -1,5 +1,3 @@
-# Resources and Science Nodes
-
 Objectives about **science** and **resources**. **Category: Resources and Science.** Nodes marked *(CB)* are added
 by the Contract Builder.
 

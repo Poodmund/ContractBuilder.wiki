@@ -1,5 +1,3 @@
-# Kerbal Nodes
-
 Objectives about **crew and passengers**. **Category: Kerbal.** Nodes marked *(CB)* are added by the Contract
 Builder.
 
