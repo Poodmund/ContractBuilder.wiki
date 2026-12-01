@@ -77,10 +77,10 @@ Two nodes are always there:
 
 - **An arrow means "then"**: A → B means do A, then B.
 - **Docking** puts one node onto another: drag a node onto another node until it snaps underneath it.
-  - Actions docked to the Start node happen **when the contract is accepted**.
+  - Actions docked to the Start node happen **when the contract is accepted**; actions docked onto an objective happen when that objective is completed.
   - Objective Options and Use Variables are docked onto the objective they change.
-- **Objectives with no arrows** (not connected to anything) can be done **at any time**, by any vessel, alongside
-  the main flow.
+  - Only some nodes can dock; while you drag one, the nodes it can dock onto are highlighted. See [Core Concepts: Docking](Core-Concepts#docking-docking-nodes-not-vessels).
+- **Objectives with no arrows** (not connected to anything) can be done **at any time**, by any vessel, alongside the main flow.
 - **Setup and requirement nodes** don't need arrows; place them anywhere on the canvas.
 
 ![Start node with Contract Settings docked underneath it, and an Objective Options node docked onto an Orbit node.](images/start-docking.png)
@@ -106,6 +106,8 @@ GameData\ContractBuilder\Contracts\<Name>\export-report.txt   what was dropped o
 GameData\ContractBuilder\Contracts\<Name>\Ships\              craft for any Spawn Vessel nodes
 GameData\ContractBuilder\Contracts\CB_ContractGroup.cfg       the contract group (shared by your contracts)
 ```
+
+A [Contract Group](Nodes-Contract-Setup#contract-group) node can export to a different folder in GameData instead, which is useful for contract packs.
 
 The contract's internal name is `CB_` plus the title without spaces or punctuation (e.g. "Mun Flag Run" becomes `CB_MunFlagRun`). Other contracts refer to it by this name.
 

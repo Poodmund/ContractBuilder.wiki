@@ -21,12 +21,12 @@ Vessel actions (Spawn Vessel, Destroy Vessel, Change Vessel Ownership, Give Craf
 | [Part Test](#part-test) *(CB)* | Run a part's "Run Test" action |
 | [Vessel Recovery](#vessel-recovery) | The vessel is recovered |
 | [Vessel Destroyed (objective)](#vessel-destroyed-objective) *(CB)* | The vessel is destroyed, e.g. an impactor |
-| [Vessel Destroyed (stock, failure)](#vessel-destroyed-stock-failure-condition) | Fail the contract if a vessel is destroyed |
+| [Vessel Lost (Fail)](#vessel-lost-fail) | Fail the contract if a vessel is destroyed |
 | [Destroy Target](#destroy-target) *(CB)* | A vessel spawned by the contract is destroyed |
 
-> **Two "Vessel Destroyed" nodes:** the sidebar has the stock one and the Contract Builder's. Hover over them: the
-> stock one says *"Check for a vessel being destroyed"* and only works as a **failure condition**; the Contract
-> Builder's says *"The vessel is destroyed, optionally by hitting the ground"* and is an **objective**.
+> **Vessel Destroyed or Vessel Lost (Fail)?** **Vessel Destroyed** is an **objective**: destroying the vessel is the
+> task. **Vessel Lost (Fail)** is the Mission Builder's own "Vessel Destroyed" node, renamed in the Contract Builder:
+> it only works as a **failure condition**.
 
 ---
 
@@ -185,10 +185,13 @@ that spawned vessel.
 
 **Example:** "Impact the Mun": SOI Reached (Mun) → Vessel Destroyed (must hit the ground).
 
-## Vessel Destroyed (stock, failure condition)
+## Vessel Lost (Fail)
 
-*Stock.* Only works as a **failure condition**: Start → Vessel Destroyed (a specific vessel), marked as a **Fail**
-end node, means "fail the contract if this vessel is destroyed". Restricting it to a location isn't supported.
+*Stock* (the Mission Builder's *Vessel Destroyed* node, renamed). Only works as a **failure condition**:
+Start → Vessel Lost (Fail) (a specific vessel), marked as a **Fail** end node, means "fail the contract if this
+vessel is destroyed". Restricting it to a location isn't supported.
+
+**Related:** [Failure branches](Advanced-Failure-and-Timing#failure-branches)
 
 ---
 

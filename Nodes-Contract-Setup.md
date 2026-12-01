@@ -1,8 +1,8 @@
 # Contract Setup Nodes
 
-**Category: Contract.** These nodes describe the contract itself rather than something the player does. Except for
-Objective Options and Use Variables (which dock onto another node), they don't need arrows: place them anywhere on
-the canvas.
+**Category: Contract.** These nodes describe the contract itself rather than something the player does. None of them
+use arrows. Contract Settings and Contract Group dock onto the Start node, Objective Options and Use Variables dock
+onto the node they change, and the others can go anywhere on the canvas.
 
 | Node | In one line |
 |---|---|
@@ -18,7 +18,7 @@ the canvas.
 ## Contract Settings
 
 Every contract has exactly one, **added automatically and docked to the Start node**. It holds everything about the
-contract as a whole.
+contract as a whole. It always stays docked to Start: if you drag it away, it goes back.
 
 > 📷 **Screenshot – `node-contract-settings.png`:** The Contract Settings pane scrolled to show the rewards,
 > repeatability and text fields.
@@ -80,8 +80,9 @@ A repeatable supply run: Repeatable **on**, Repeat limit `0`, Max offered/active
 
 ## Contract Group
 
-Sets the **Contract Configurator group** the contract belongs to. Without this node, contracts go in the Contract
-Builder's own group, `ContractBuilder`. Dock it to the Start node.
+Sets the **Contract Configurator group** the contract belongs to, and the **folder in GameData** it's exported to.
+Without this node, contracts go in the Contract Builder's own group, `ContractBuilder`, exported to
+`GameData/ContractBuilder/Contracts`. Dock it to the Start node, under Contract Settings.
 
 Groups let several contracts share a display name, a default agency and **group-wide limits**, e.g. "only one
 contract of my Mun Program at a time".
@@ -93,6 +94,7 @@ contract of my Mun Program at a time".
 | Agency (optional) | | Default agency for the group's contracts. A contract's own agency overrides it |
 | Max. completions (0 = no limit) | 0 | Total completions across **all** the group's contracts |
 | Max. at once (0 = no limit) | 0 | How many of the group's contracts can be offered or active at once |
+| Folder in GameData | ContractBuilder/Contracts | Where the contracts and the group file are exported, e.g. `MyContractPack/Contracts`. Each contract gets its own folder inside it |
 
 ### Example
 
@@ -106,7 +108,11 @@ is ever on offer or active.
   `CB_ContractGroup.cfg` for the default group). **Share that file along with the contract**; see
   [Sharing Contracts](Sharing-Contracts).
 - The last export that uses a group sets its display name, agency and limits, so keep them the same in every
-  contract of the group.
+  contract of the group. Use the same **Folder in GameData** in all of them too, so the group file is written once.
+- **Folder in GameData** is for contract packs: export straight into your pack's own folder, and share that folder
+  as it is. Vessels spawned by a contract are found by their path in GameData, so the contract folders must stay
+  where they were exported. If you change the folder, the export warns you about an older copy left in the previous
+  default folder; delete it yourself, or KSP loads the contract twice.
 - A contract can only be in one group; two Contract Group nodes is an error.
 
 ### Related
@@ -149,7 +155,8 @@ how that one objective looks and pays.
 - Per-objective funds must be positive. A **Change Funds** node that *removes* funds after an objective is left out
   with a warning.
 - A **Change Funds** node *adding* funds after an objective is merged into that objective's reward.
-- Must be docked onto an objective; docked anywhere else, it's an error.
+- It can only be docked onto an objective. (Projects made with an earlier version may have it docked elsewhere,
+  which is an error on export.)
 
 ### Related
 
@@ -271,7 +278,7 @@ only offer fixed bodies and positions, use variables.
 |---|---|---|
 | Celestial body | Objectives (Landed, Orbit, SOI Reached, Science Experiment, ...) | Uses a **Body** variable instead of the body set on the node |
 | Biome | Science Experiment, Landed/Splashed/Flying | Must happen in a **Biome** variable's biome |
-| Latitude / Longitude | **Go To**, **Fly Through**, landed **Spawn Kerbal** | Uses **Number** variables for the position |
+| Latitude / Longitude | **Go To**, **Fly Through**, landed **Spawn Kerbal** and **Spawn Vessel** | Uses **Number** variables for the position |
 
 > 📷 **Screenshot – `node-use-variables.png`:** A Go To node with Use Variables docked underneath, and the Use
 > Variables pane showing Latitude = @/rescueLat and Longitude = @/rescueLon.
@@ -288,6 +295,9 @@ variables and the stranded Kerbal appears at the waypoint.
 - The node it's docked onto keeps its own settings as placeholders: the body it shows, the spot on the map. The
   variables replace them on export.
 - Latitude/longitude variables must be **Number** (or Whole Number) variables.
+- It docks onto objectives and onto Spawn Kerbal and Spawn Vessel nodes, but not onto a node that is itself docked.
+  To give a Spawn Kerbal or Spawn Vessel a random position, connect it straight after Start with an arrow (it still
+  happens on acceptance), then dock the Use Variables onto it.
 - For Fly Through, the height above the terrain is worked out at the node's fixed spot.
 - If the docked node has nothing the variable could replace, you get a warning.
 

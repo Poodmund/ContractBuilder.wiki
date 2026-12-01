@@ -14,7 +14,7 @@ These nodes shape **how** the player works through the contract: order, choice, 
 | [Always True](#always-true) | Utility | A step that passes immediately |
 | [Time Since Node](#time-since-node) | Utility | Wait a time after an earlier step |
 | [Time Since Accepted](#time-since-accepted) | Utility | Wait a time after acceptance |
-| [Countdown](#countdown) | Utility | A time limit for the contract or one objective |
+| [Countdown](#countdown) | Utility | A time limit for the contract |
 | [Mission Clock](#mission-clock) | Utility | Shows elapsed time in the contract |
 
 ---
@@ -25,7 +25,8 @@ Always present, and can't be deleted. The contract begins here when the player *
 
 - Draw arrows from Start to the first objective(s).
 - **Actions docked to Start** happen on acceptance: spawn a vessel or Kerbal, send a message, pay an advance.
-- Contract Settings (and optionally Contract Group) are docked here.
+- Contract Settings is always docked here, and Contract Group docks here too.
+- Objectives can't be docked to Start: leave them unconnected to make them "any time" objectives.
 - Its settings pane shows **Contract Kerbals**: the roster of named Kerbals that Spawn Kerbal, Kerbal Recovery and
   Kerbal Killed pick from. Create a Kerbal here (e.g. "Jedmund Kerman") before a Spawn Kerbal node can use them.
 
@@ -127,6 +128,9 @@ Minmus by any craft fails the contract.
 A step that passes immediately. It's removed on export and is mostly useful as a tidy join point or placeholder.
 (Its opposite, Always False, can't be exported and is hidden.)
 
+**Docking:** the Mission Builder lets Always True, Time Since Node, Time Since Accepted and stock tests such as Reach
+Altitude and Crew Count dock onto other nodes. In the Contract Builder they can't be docked; connect them with arrows.
+
 ---
 
 ## Time Since Node
@@ -153,19 +157,22 @@ accepted**. Same rules as Time Since Node.
 
 ## Countdown
 
-A **time limit**. Leave it **unconnected**. If the time runs out before the contract is completed, the contract (or
-only this objective) fails.
+A **time limit**. Leave it **unconnected**. If the time runs out before the contract is completed, the contract
+fails.
 
 | Field | Default | Notes |
 |---|---|---|
 | Time limit (days) | 10 | |
 | Starts | ContractAccepted | Or **NextLaunch**: the clock starts at the next launch |
-| Running out fails the contract | on | Off: only this objective fails (it can then only be completed if it's Optional; see [Deadlines](Advanced-Failure-and-Timing#deadlines)) |
+
+Projects made with an earlier version may have had *Running out fails the contract* turned off. That option was
+removed (the contract could then never be completed once time ran out); such projects now export with a warning, and
+the countdown fails the contract.
 
 **Example:** "Reach orbit within 3 days of your next launch": Countdown, 3 days, Starts NextLaunch.
 
 **Versus the deadline:** Contract Settings' *Deadline* is the simple "complete within N days of acceptance".
-Countdown adds the **NextLaunch** start, and can fail just one objective.
+Countdown adds the **NextLaunch** start.
 
 ## Mission Clock
 

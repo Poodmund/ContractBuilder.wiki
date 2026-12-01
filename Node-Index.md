@@ -52,7 +52,6 @@ Contract Builder's sidebar, so they aren't listed here.
 | [No Staging](Nodes-Vessel#no-staging) | Vessel | Objective | CB | [Vessel](Nodes-Vessel) |
 | [Not That Vessel](Nodes-Vessel#not-that-vessel) | Vessel | Objective | CB | [Vessel](Nodes-Vessel) |
 | [Objective Options](Nodes-Contract-Setup#objective-options) | Contract | Setup | CB | [Contract Setup](Nodes-Contract-Setup) |
-| [Orbit](Nodes-Location-and-Orbit#orbit) | Location | Objective | Stock | [Location and Orbit](Nodes-Location-and-Orbit) |
 | [Orbit Slot](Nodes-Location-and-Orbit#orbit-slot) | Location | Objective | CB | [Location and Orbit](Nodes-Location-and-Orbit) |
 | [Orbital Survey](Nodes-Location-and-Orbit#orbital-survey) | Location | Objective | CB | [Location and Orbit](Nodes-Location-and-Orbit) |
 | [Part Docking / Undocking](Nodes-Vessel#part-docking--undocking) | Vessel | Objective | Stock | [Vessel](Nodes-Vessel) |
@@ -93,6 +92,7 @@ Contract Builder's sidebar, so they aren't listed here.
 | [SCANsat: Scan Coverage](Nodes-SCANsat#scansat-scan-coverage) | SCANsat | Objective | CB | [SCANsat](Nodes-SCANsat) |
 | [Science Experiment](Nodes-Resources-and-Science#science-experiment) | Resources and Science | Objective | Stock | [Resources and Science](Nodes-Resources-and-Science) |
 | [SOI Reached](Nodes-Location-and-Orbit#soi-reached) | Location | Objective | Stock | [Location and Orbit](Nodes-Location-and-Orbit) |
+| [Specific Orbit](Nodes-Location-and-Orbit#specific-orbit) | Location | Objective | Stock | [Location and Orbit](Nodes-Location-and-Orbit) |
 | [Spawn Kerbal](Nodes-Actions-and-Effects#spawn-kerbal) | Spawnable | Action | Stock | [Actions and Effects](Nodes-Actions-and-Effects) |
 | [Spawn Vessel](Nodes-Actions-and-Effects#spawn-vessel) | Spawnable | Action | Stock | [Actions and Effects](Nodes-Actions-and-Effects) |
 | [Splashed Vessel](Nodes-Location-and-Orbit#landed-vessel-splashed-vessel-flying-vessel) | Location | Objective | Stock | [Location and Orbit](Nodes-Location-and-Orbit) |
@@ -105,12 +105,12 @@ Contract Builder's sidebar, so they aren't listed here.
 | [Unlock Tech](Nodes-Actions-and-Effects#unlock-tech) | Resources and Science | Action | CB | [Actions and Effects](Nodes-Actions-and-Effects) |
 | [Use Variables](Nodes-Contract-Setup#use-variables) | Contract | Setup | CB | [Contract Setup](Nodes-Contract-Setup) |
 | [Vessel Crew Capacity](Nodes-Vessel#vessel-crew-capacity) | Vessel | Objective | CB | [Vessel](Nodes-Vessel) |
-| [Vessel Destroyed (CB objective)](Nodes-Vessel#vessel-destroyed-objective) | Vessel | Objective | CB | [Vessel](Nodes-Vessel) |
-| [Vessel Destroyed (stock, failure only)](Nodes-Vessel#vessel-destroyed-stock-failure-condition) | Vessel | Failure condition | Stock | [Vessel](Nodes-Vessel) |
+| [Vessel Destroyed](Nodes-Vessel#vessel-destroyed-objective) | Vessel | Objective | CB | [Vessel](Nodes-Vessel) |
 | [Vessel Has Antenna](Nodes-Vessel#vessel-has-antenna) | Vessel | Objective | CB | [Vessel](Nodes-Vessel) |
 | [Vessel Has Astronauts](Nodes-Kerbals#vessel-has-astronauts) | Kerbal | Objective | CB | [Kerbals](Nodes-Kerbals) |
 | [Vessel Has Parts](Nodes-Vessel#vessel-has-parts) | Vessel | Objective | CB | [Vessel](Nodes-Vessel) |
 | [Vessel Has Resource](Nodes-Resources-and-Science#vessel-has-resource) | Resources and Science | Objective | CB | [Resources and Science](Nodes-Resources-and-Science) |
+| [Vessel Lost (Fail)](Nodes-Vessel#vessel-lost-fail) | Vessel | Failure condition | Stock | [Vessel](Nodes-Vessel) |
 | [Vessel Mass](Nodes-Vessel#vessel-mass) | Vessel | Objective | Stock | [Vessel](Nodes-Vessel) |
 | [Vessel Recovery](Nodes-Vessel#vessel-recovery) | Vessel | Objective | Stock | [Vessel](Nodes-Vessel) |
 | [Vessel Type](Nodes-Vessel#vessel-type) | Vessel | Objective | CB | [Vessel](Nodes-Vessel) |

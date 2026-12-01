@@ -62,22 +62,26 @@ Details for each group: [Logic, Flow and Timing](Nodes-Logic-and-Flow).
 
 ### Objectives with no arrows can happen any time
 
-An objective that isn't connected to anything, or is docked to Start, is active **from acceptance**. It can be
-completed **at any time, by any vessel**, independently of the main flow. Good for side tasks ("also plant a flag
-somewhere") or, with Objective Options → **Optional**, for bonus objectives.
+An objective that isn't connected to anything is active **from acceptance**. It can be completed **at any time, by any vessel**, independently of the main flow. Good for side tasks ("also plant a flag somewhere") or, with Objective Options → **Optional**, for bonus objectives.
 
 ### Docking (docking nodes, not vessels!)
 
-Drag a node onto another node and it docks underneath. Docking means different things depending on what's docked:
+Drag a node onto another node and it docks underneath. Only some nodes can dock, and only onto certain nodes; while you drag, the nodes it can dock onto are highlighted.
 
-| Docked node | Docked onto | Meaning |
+| Node you drag | Can dock onto | Meaning |
 |---|---|---|
-| Action (Spawn Kerbal, Message...) | Start | Happens when the contract is **accepted** |
-| Contract Settings, Contract Group | Start | Setup (could sit anywhere, but Start is tidy) |
+| Contract Settings | Start | Always docked there; if you drag it away it goes back |
+| Contract Group | Start | Contract-wide setting |
+| Spawn Vessel, Spawn Kerbal | Start | Spawned when the contract is **accepted** |
+| An action (Dialog Message, Message Inbox, Change Funds, Change Counter, Award Experience, Unlock Part...) | Start | Happens when the contract is **accepted** |
+| An action | An objective | Happens when **that objective is completed** |
 | Objective Options | An objective | Gives that objective its own text, rewards and flags |
-| Use Variables | An objective, Go To, Fly Through, Spawn Kerbal | Makes it use variables |
-| An objective | Start | Active from acceptance, any time (like "no arrows") |
-| An objective | Any other node | **Not supported**; the export reports an error |
+| Use Variables | An objective, Spawn Vessel or Spawn Kerbal | Makes it use variables |
+| Objectives, requirements, variables, Contract Vessels, logic groups | Nothing | Connect objectives with arrows; the others stand on their own |
+
+Nothing docks onto a node that is itself docked. So a Spawn Kerbal docked to Start can't take a Use Variables: to give a spawned Kerbal a random position, connect the Spawn Kerbal straight after Start with an arrow instead, and dock the Use Variables onto it.
+
+Stock test nodes that the Mission Builder lets you dock onto other nodes (Reach Altitude, Crew Count, Always True, Time Since Node...) can't be docked in the Contract Builder: connect them with arrows.
 
 ## When actions happen
 
@@ -86,7 +90,7 @@ Where you put an action node decides **when** it fires:
 | Position | When it happens |
 |---|---|
 | Docked to the **Start** node, or directly after Start with no objective in between | When the contract is **accepted** |
-| After an objective | When that objective **completes** |
+| After an objective (connected from it, or docked onto it) | When that objective **completes** |
 | On (or after) a **Success** end node | When the contract **succeeds** |
 | On (or after) a **Fail** end node | When the contract **fails** |
 
@@ -137,7 +141,7 @@ Requirement nodes (**Requires: ...**) are checked **when Contract Configurator d
 Some Mission Builder ideas have no contract equivalent and therefore can't be represented in the Contract Builder. The Validation Report tells you when you hit one.
 
 - **Loops**: arrows leading back to an earlier node. Contract objectives can't repeat.
-- **Objectives docked to anything but Start.**
+- **Docked objectives**: objectives are connected with arrows, never docked.
 - **Score**: Mission Score, Accuracy and Score Modifier nodes are dropped.
 - **"Less than" time tests** outside a failure branch (use a [Countdown](Nodes-Logic-and-Flow#countdown) instead).
 - **Spawning vessels on the launch pad or runway**, and **spawning Kerbals part-way through** (spawning at the start is fine).

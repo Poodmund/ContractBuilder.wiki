@@ -17,7 +17,7 @@ Contract Builder contract can **fail**, every way to work with **time**, and how
 |---|---|
 | Out of time | Contract Settings **Deadline**, a **Countdown**, or a time test on a Fail branch |
 | A Kerbal dies | Start → **Kerbal Killed** → Fail |
-| A vessel is destroyed | Start → stock **Vessel Destroyed** → Fail |
+| A vessel is destroyed | Start → **Vessel Lost (Fail)** → Fail |
 | The player does something forbidden | **At Most N** (0 = never), **No Staging** |
 | A requirement stops being met | *Check while active: KeepChecking* on a requirement |
 | The player cancels it | Contract Settings *Can be cancelled* (on by default) |
@@ -38,16 +38,14 @@ before the player accepts. Use it for most contracts.
 |---|---|---|
 | Time limit (days) | 10 | |
 | Starts | ContractAccepted | **NextLaunch**: from the player's next launch, so time spent building doesn't count |
-| Running out fails the contract | on | Off: the timer only shows as expired; see below |
 
 **Examples:**
 
 - "Reach orbit within 1 day of your next launch": Countdown 1 day, NextLaunch, plus a Reach Orbit objective.
 - *Coast Guard Rescue* uses a 1-day **Deadline**: the pilot won't last long in the water.
 
-**Countdown with "fails the contract" off:** when time runs out, the countdown shows as expired but doesn't fail the
-contract by itself. An expired countdown can't be completed, though, so unless you make it **Optional** (Objective
-Options) the contract can't be completed either. Leave it on unless you have a specific reason.
+When time runs out, a Countdown always fails the contract. (Earlier versions had an option to fail only the
+countdown itself; it was removed because an expired countdown can never be completed, so the contract got stuck.)
 
 **Game days:** times in the Contract Builder are game days (6 hours each with the default Kerbin calendar).
 
@@ -60,7 +58,7 @@ contract, from acceptance:
 
 ```
 Start ──► Kerbal Killed (Jedmund Kerman) ──► [Fail end]
-Start ──► Vessel Destroyed (Kerbin Station) ──► Message "The station is lost" ──► [Fail end]
+Start ──► Vessel Lost (Fail) (Kerbin Station) ──► Message "The station is lost" ──► [Fail end]
 Start ──► Time Since Accepted (> 30 days) ──► [Fail end]
 ```
 
@@ -68,10 +66,10 @@ Start ──► Time Since Accepted (> 30 days) ──► [Fail end]
 
 - The branch's first node holds **exactly one** test.
 - After it, only **action** nodes (messages, Change Counter, Change Funds to add a penalty...), leading to the Fail end.
-- Supported failure tests: **Kerbal Killed**, stock **Vessel Destroyed**, and **time** tests (Time Since Accepted,
+- Supported failure tests: **Kerbal Killed**, **Vessel Lost (Fail)**, and **time** tests (Time Since Accepted,
   Time Since Node) with *greater than*.
 
-**Watching a vessel:** stock Vessel Destroyed must watch a **specific** vessel: one the contract spawns, a Contract
+**Watching a vessel:** Vessel Lost (Fail) must watch a **specific** vessel: one the contract spawns, a Contract
 Vessel defined by an earlier objective, or a vessel from an earlier contract. "Your vessel" or a Contract Vessel that
 nothing has identified yet is an error (*"no earlier objective identifies it"*).
 
@@ -181,7 +179,7 @@ Contract Configurator scales funds and reputation by difficulty and target body,
 | "N days after X, do Y" | X → Time Since Node (> N) → Y |
 | "Once X is done, Y within N days" | Time Since Node (X, > N) on a Fail branch hanging off X |
 | "Don't let Jeb die" | Start → Kerbal Killed (Jeb) → Fail |
-| "Don't lose the station" | Start → Vessel Destroyed (station) → Fail |
+| "Don't lose the station" | Start → Vessel Lost (Fail) (station) → Fail |
 | "Never do X" | At Most 0 with X as a branch |
 | "Single stage" | No Staging |
 | "Stay N days" | Kerbalism: Crewed Stay (with Kerbalism) |

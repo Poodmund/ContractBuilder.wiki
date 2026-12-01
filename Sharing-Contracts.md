@@ -1,6 +1,6 @@
 # Sharing Contracts
 
-Exported contracts are ordinary Contract Configurator configs. Players need **Contract Configurator** (and
+Exported contracts are ordinary Contract Configurator configs. Players need **Contract Configurator** (and Harmony and
 ModuleManager, which it needs), plus **SCANsat**, **RemoteTech** or **Kerbalism** if the contract uses their nodes.
 They **don't** need the Contract Builder, Making History, or Harmony.
 
@@ -8,7 +8,8 @@ They **don't** need the Contract Builder, Making History, or Harmony.
 
 ## What to share
 
-After exporting, look in `GameData\ContractBuilder\Contracts\`:
+After exporting, look in the export folder: `GameData\ContractBuilder\Contracts\`, or the **Folder in GameData** set on
+your [Contract Group](Nodes-Contract-Setup#contract-group) node. The export window shows where each contract went.
 
 ```
 GameData\ContractBuilder\Contracts\
@@ -37,24 +38,30 @@ Share:
 
 ## Where players put the files
 
-**Simplest: keep the same layout.** Zip `GameData\ContractBuilder\Contracts\...` (the contract folders and the group
-file) so players unzip it into their `GameData` and get exactly the same paths.
+**Keep the layout you exported.** Zip the export folder with its path from `GameData` (for example
+`GameData\MyContractPack\Contracts\...`, with the contract folders and the group file) so players unzip it into
+their `GameData` and get exactly the same paths.
 
-**Keep the path if the contract spawns vessels.** A Spawn Vessel node refers to its craft by its path inside GameData
-(`ContractBuilder/Contracts/<Name>/Ships/<craft>.craft`). If the contract folder moves, the craft isn't found. Contracts
-without Spawn Vessel can go anywhere under GameData.
+**This matters if a contract spawns vessels.** A Spawn Vessel node refers to its craft by its path inside GameData
+(`<export folder>/<Name>/Ships/<craft>.craft`). If the contract folder moves, the craft isn't found. Contracts without
+Spawn Vessel can go anywhere under GameData.
+
+**Packs: export into your own folder.** Rather than shipping files from `GameData\ContractBuilder\`, set **Folder in
+GameData** on your Contract Group node (e.g. `MyContractPack/Contracts`) and export again: the contracts, their craft
+and the group file are written there, with craft paths to match. Then share that folder as it is.
 
 ---
 
 ## Making a contract pack
 
 1. Give your contracts their **own group**: dock a **Contract Group** node in each one, with the same group name
-   (e.g. `PoodsMunProgram`), display name and agency. Players then see your pack's name in Contract Configurator's
-   windows, and you can set group-wide limits.
+   (e.g. `MyCustomMunProgram`), display name, agency and **Folder in GameData** (e.g. `MyCustomMunProgram/Contracts`).
+   Players then see your pack's name in Contract Configurator's windows, you can set group-wide limits, and the
+   whole pack is exported into its own folder.
 2. Use **distinctive names** for anything shared between all contracts in the game:
    - contract titles (the internal name is `CB_` + the title, so two packs with a "Mun Landing" contract would clash);
-   - **counters** (`poodWeatherSats`, not `sats`);
-   - **Contract Vessel** names that later contracts look up (`Pood Station Alpha`, not `Station`);
+   - **counters** (`myCustomCounterWeatherSats`, not `sats`);
+   - **Contract Vessel** names that later contracts look up (`My Custom Station Alpha`, not `Station`);
    - contract **tags**.
 3. **Test in a clean install**: KSP, Contract Configurator, ModuleManager, your files, and nothing else (plus any mod
    your contracts need). Check the Alt+F10 debug window for load errors.

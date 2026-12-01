@@ -34,9 +34,12 @@ Contract Builder.
 | Placed... | Happens... |
 |---|---|
 | Docked to the **Start** node, or right after Start | When the contract is **accepted** |
-| After an objective (connected from it, or docked to it) | When **that objective is completed** |
+| After an objective (connected from it, or docked onto it) | When **that objective is completed** |
 | On an **End** node marked Success (or after the last objective) | When the contract **succeeds** |
 | On an **End** node marked **Fail**, or on a Fail branch | When the contract **fails** |
+
+Docking keeps the graph tidy: several actions can be stacked under Start or under an objective. Actions can't be
+docked onto other actions, requirements or logic groups.
 
 Some effects can only happen at certain moments (Unlock Part only at completion, Spawn Kerbal only at acceptance...).
 The export report says when an action was moved or left out. See
@@ -61,8 +64,12 @@ repair, salvage and "visit this station" contracts.
 | Crew | Seats can be filled with **Contract Kerbals** |
 | Player-built | When the vessel is one the **player** builds and launches, nothing is spawned |
 
-**When:** at acceptance (docked to Start) or after an objective. Spawning when the contract ends has no effect and is
-left out.
+**When:** at acceptance (docked to Start, or connected straight after it) or after an objective. Spawning when the
+contract ends has no effect and is left out.
+
+**With variables:** for a landed vessel, dock **Use Variables** with Latitude/Longitude Number variables to spawn it
+at a random spot each offer. Use Variables can't dock onto a node that is itself docked, so connect the Spawn Vessel
+after Start with an arrow rather than docking it to Start.
 
 **Example:** *Recover a Lost Probe*: Spawn Vessel (a probe in orbit) docked at Start → Vessel Recovery (that vessel).
 
@@ -91,13 +98,14 @@ left out.
 | Location | Landed (a spot on a body) or orbit |
 | **Stranded** | On: the Kerbal is **not** the player's until picked up, and **joins the crew once recovered**, like the stock rescue contracts. Off: the player owns them straight away |
 
-**When:** only at acceptance (docked to Start). Spawning part-way through is an error.
+**When:** only at acceptance: docked to Start, or connected straight after it. Spawning part-way through is an error.
 
 **Example:** *Rescue from Kerbin Orbit*: Spawn Kerbal "Lodrin Kerman", Stranded, in a 120 km orbit → Kerbal Recovery
 "Lodrin Kerman".
 
 **With variables:** for a landed Kerbal, dock **Use Variables** with Latitude/Longitude Number variables to put them
-at a random spot each offer. The *Mun Rescue Expedition* template does this. See
+at a random spot each offer. Connect the Spawn Kerbal straight after Start with an arrow (Use Variables can't dock
+onto a node that is itself docked to Start). The *Mun Rescue Expedition* template does this. See
 [Use Variables](Nodes-Contract-Setup#use-variables).
 
 **Related:** [Kerbal Recovery](Nodes-Kerbals#kerbal-recovery), [Kerbal Killed](Nodes-Kerbals#kerbal-killed)
@@ -169,7 +177,7 @@ has **Requires: Counter** `weatherSatellites` at least 3. See the
 **Good to know:**
 
 - Counters are shared by **every** contract in the game, including other people's. Use a distinctive name
-  (e.g. `poodWeatherSatellites`) for contracts you share.
+  (e.g. `myCustomCounterWeatherSatellites`) for contracts you share.
 - In texts and expressions, a counter is `$name`.
 
 **Related:** [Requires: Counter](Nodes-Requirements#requires-counter),

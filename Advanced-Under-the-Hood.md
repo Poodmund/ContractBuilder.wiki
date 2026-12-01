@@ -23,6 +23,8 @@ GameData\ContractBuilder\Contracts\
     └── Ships\*.craft                 craft used by Spawn Vessel nodes
 ```
 
+- That's the default export folder. A Contract Group node's **Folder in GameData** (e.g. `MyContractPack/Contracts`)
+  puts the contract folders and the group file there instead, and the craft paths in the `.cfg` follow it.
 - **`<Name>`** is the title with spaces and punctuation removed. The contract type is `CB_<Name>`.
 - The `.cfg` starts with a comment saying it was generated and that **edits are lost on the next export**.
 - Contracts that use SCANsat, RemoteTech or Kerbalism are written as `CONTRACT_TYPE:NEEDS[...]`, with a comment

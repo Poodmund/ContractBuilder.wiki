@@ -9,7 +9,7 @@ All of them have a **vessel picker**. See [Core Concepts: which vessel](Core-Con
 | Node | In one line |
 |---|---|
 | [Landed Vessel / Splashed Vessel / Flying Vessel](#landed-vessel-splashed-vessel-flying-vessel) | The vessel is landed, splashed down or flying somewhere |
-| [Orbit](#orbit) | Match an orbit drawn on the map (approximate) |
+| [Specific Orbit](#specific-orbit) | Match an orbit drawn on the map (approximate) |
 | [Reach Orbit](#reach-orbit) *(CB)* | Orbit a body, with exactly the limits you set |
 | [Reach Generated Orbit](#reach-generated-orbit) *(CB)* | Reach an orbit generated fresh for each offer |
 | [Orbit Slot](#orbit-slot) *(CB)* | A set position in a circular orbit (evenly spaced satellites) |
@@ -28,7 +28,7 @@ All of them have a **vessel picker**. See [Core Concepts: which vessel](Core-Con
 | You want... | Use |
 |---|---|
 | "Any orbit of Duna" or "Pe above 100 km, inclination under 5°" | **Reach Orbit** |
-| A specific orbit you can picture and draw | **Orbit** (approximate) or Reach Orbit with Ap/Pe/inclination ranges |
+| A specific orbit you can picture and draw | **Specific Orbit** (approximate) or Reach Orbit with Ap/Pe/inclination ranges |
 | A different orbit each time, shown in the map (stock satellite contracts) | **Reach Generated Orbit** |
 | Satellites evenly spaced in one orbit | **Orbit Slot** |
 
@@ -59,9 +59,9 @@ An **area** becomes a waypoint the vessel must be at, shown on the map. "At the 
 
 ---
 
-## Orbit
+## Specific Orbit
 
-*Stock.* Shape an orbit in the editor's map view; the vessel must match it within the **accuracy** you set.
+*Stock* (the Mission Builder's *Orbit* node, renamed). Shape an orbit in the editor's map view; the vessel must match it within the **accuracy** you set.
 
 The export turns the shape into ranges for apoapsis, periapsis and inclination, derived from the accuracy %. This
 is an **approximation** of the Mission Builder's matching; the export report notes it.

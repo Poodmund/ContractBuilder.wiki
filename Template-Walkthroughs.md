@@ -50,8 +50,7 @@ Start ──► Orbit Kerbin ──► All Of (same vessel) ──┬─► Fly 
 - **Same vessel for all** (on): one vessel must do every flyby. With it off, different vessels could do different flybys. (Return Home is set to Active Vessel, so any vessel coming home counts; to insist on the same one, use a Contract Vessel, as explained in [Vessel Tracking](Advanced-Vessel-Tracking).)
 - The requirement *Body Milestone: Orbit Jool* keeps it from being offered too early.
 
-> 📷 **Screenshot – `walk-grand-tour.png`:** The Grand Tour graph showing the All Of node fanning out to six SOI
-> Reached nodes that rejoin at Return Home.
+![The Grand Tour graph showing the All Of node fanning out to six SOI Reached nodes that rejoin at Return Home.](images/walk-grand-tour.png)
 
 **Related:** [Logic groups](Nodes-Logic-and-Flow#the-logic-groups), [Vessel Tracking](Advanced-Vessel-Tracking)
 
@@ -78,9 +77,9 @@ Start ──► All Of (Same vessel OFF) ──┬─► All Of "CommSat I"  (sa
 - Each satellite's objectives sit in their own **All Of (same vessel)** group, so the slot, antenna and type must be one craft. The **outer All Of** has *Same vessel* **off**, since the three groups are *different* vessels, launched in any order.
 - **Orbit Slot**: 180-minute period (about 1,586 km), ±25 km, phases 0°, 120°, 240°, ±5°. Each slot spawns a marker the player can target in the map view.
 
-> 📷 **Screenshot – `walk-commsat-graph.png`:** The full CommSat graph: the outer All Of, the three inner All Of groups, and the three Contract Vessel nodes on the left.
+![The full CommSat graph: the outer All Of, the three inner All Of groups, and the three Contract Vessel nodes on the left.](images/walk-commsat-graph.png)
 
-> 📷 **Screenshot – `walk-commsat-ingame.png`:** In game, the contract in the Contracts app with CommSat I completed and CommSat II partially done.
+![In game, the contract in the Contracts app with CommSat I completed and CommSat II partially done.](images/walk-commsat-ingame.png)
 
 **Variations:**
 
@@ -131,7 +130,7 @@ Start ──► Land on @/target ──► Return Home
 
 **Why a generic title?** Contract Configurator needs a fixed title for when the variable can't be worked out (for example, no body qualifies yet). The Contract Builder fills it in for you from the generic text; you can override it in Contract Settings.
 
-> 📷 **Screenshot – `walk-uncharted-variable.png`:** The Contract Variable pane for `target` (Body, Preset, Orbited not landed on) next to the Use Variables node docked onto the landing.
+![The Contract Variable pane for `target` (Body, Preset, Orbited not landed on) next to the Use Variables node docked onto the landing.](images/walk-uncharted-variable.png)
 
 **Related:** [Contract Variable](Nodes-Contract-Setup#contract-variable), [Use Variables](Nodes-Contract-Setup#use-variables), [Variables and Expressions](Advanced-Variables-and-Expressions)
 
@@ -143,7 +142,7 @@ Start ──► Land on @/target ──► Return Home
 
 **Moon Flyby:** a variable `moon` set to **One contract each** with the values `Mun, Minmus`. One project becomes **two contracts**, "Moon Flyby: Mun" and "Moon Flyby: Minmus", each offered and completed separately. SOI Reached has Use Variables: body `@/moon`.
 
-> 📷 **Screenshot – `walk-moon-flyby-mc.png`:** Mission Control offering both Moon Flyby contracts at once.
+![Mission Control offering both Moon Flyby contracts at once.](images/walk-moon-flyby-mc.png)
 
 ---
 
@@ -171,7 +170,7 @@ Requires: Counter  weatherSatellites  At least 3
 
 It appears once three satellites are up, without referring to the Weather Satellite contract at all. Any contract (yours or someone else's) could add to the same counter.
 
-> 📷 **Screenshot – `walk-weather-counter.png`:** The Change Counter node's pane (weatherSatellites, Add, 1) beside the Requires: Counter pane (weatherSatellites, Below, 3).
+![The Change Counter node's pane (weatherSatellites, Add, 1) beside the Requires: Counter pane (weatherSatellites, Below, 3).](images/walk-weather-counter.png)
 
 **Related:** [Change Counter](Nodes-Actions-and-Effects#change-counter), [Requires: Counter](Nodes-Requirements#requires-counter), [Contract Chains](Advanced-Contract-Chains)
 
@@ -195,7 +194,7 @@ Start ──► Spawn Kerbal: Lodrin (stranded, orbit) ──► Bring Lodrin Ho
 
 The most complex template, and a good reference for combining everything. **Jedmund Kerman** has crashed somewhere within about 10 km of 2° N, 25° E on the Mun.
 
-> 📷 **Screenshot – `walk-mun-rescue-full.png`:** The whole Mun Rescue Expedition graph, zoomed out, with the four stages (launch check, landing, work on the Mun, return) visible from left to right.
+![The whole Mun Rescue Expedition graph, zoomed out, with the four stages (launch check, landing, work on the Mun, return) visible from left to right.](images/walk-mun-rescue-full.png)
 
 ### The setup (unconnected nodes)
 
@@ -253,7 +252,7 @@ Return to Kerbin ──► Recover Jedmund on Kerbin ──► Change Counter (m
 - **Optional bonus:** *Plant a Flag on the Mun*, **unconnected** (any time, any vessel), with Objective Options → **Optional**, +15,000 funds.
 - **Failure condition:** Start → *Jedmund Killed* (Kerbal Killed), marked as a **Fail** end node. If Jedmund dies at any point, the contract fails.
 
-> 📷 **Screenshot – `walk-mun-rescue-ingame.png`:** In flight on the Mun, the contract's objective list with "Reach Jedmund" done and the waypoint for the science site visible on the surface.
+![In flight on the Mun, the contract's objective list with "Reach Jedmund" done and the waypoint for the science site visible on the surface.](images/walk-mun-rescue-ingame.png)
 
 **Make it yours:** change the crash site, swap the drill for a Kerbalism greenhouse, add a Countdown for "Jedmund's oxygen runs out in 30 days", or add a Requires: Counter so a second rescue is only offered after `munRescues` is 1.
 

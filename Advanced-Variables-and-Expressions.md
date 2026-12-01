@@ -87,6 +87,11 @@ Use OneContractEach for "a contract for each moon" and OneOf for "a contract abo
 
 With a **repeatable** contract, NotWhileActive gives "one body at a time"; NeverRepeat gives "each body once".
 
+With Repeat values set, presets and *OneOf* lists are exported with Contract Configurator's `SelectUnique()` instead
+of `Random()`, so it picks among the values not used yet rather than picking at random and then rejecting a repeat.
+If you write your own **Expression** for a variable with Repeat values set, end it with `.SelectUnique()` rather than
+`.Random()` for the same reason.
+
 **No value:** if a variable can't find a value (no body left that's orbited-but-not-landed), the contract **isn't
 offered**. Fill in **Requirement text** to make this visible in Mission Control as a requirement (e.g. "There is a
 body you have orbited but not landed on").

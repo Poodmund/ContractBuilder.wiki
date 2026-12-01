@@ -21,7 +21,8 @@ Work through these in order.
    - **Red, or listed with errors:** it failed to load. The message says why (see [Problems in game](#problems-in-game)).
    - **Loaded, but requirements not met:** expand it to see which requirement is failing. Remember that requirements
      are about the *career*: "Body Milestone: Orbit, Mun" needs the Mun to have been orbited in *this* save.
-   - **Not listed at all:** check the files exist in `GameData\ContractBuilder\Contracts\<Name>\`. A contract that uses
+   - **Not listed at all:** check the files exist in `GameData\ContractBuilder\Contracts\<Name>\` (or the Contract
+     Group node's *Folder in GameData*). A contract that uses
      SCANsat, RemoteTech or Kerbalism nodes is skipped entirely when that mod isn't installed; a contract using
      **Vessel Has Antenna** is skipped when RemoteTech *is* installed.
 4. **Contract Configurator offers contracts over time.** Time-warp a little, or decline some other offers to make room.
@@ -51,7 +52,7 @@ Errors stop the export. **Contract Validation Report** lists them and highlights
 | *Every branch after All Of must lead to the same next node* | Branches end at different places | Make every branch's last node point to **one** shared node (e.g. Return Home) |
 | *This branch ends here instead of rejoining at 'X'* | One branch has no arrow onward | Connect its last node to the shared node |
 | *Inside a logic group's branch, a node needs exactly one arrow onward* | A branch splits | Put a second logic group inside the branch |
-| *Test nodes docked to another node aren't supported* | An objective is docked to something other than Start | Connect it with an arrow instead, or dock it to Start |
+| *This objective is docked onto '...'* | An objective is docked onto another node (possible in projects made with an earlier version) | Drag it off and connect it with an arrow |
 | *Objective Options / Use Variables must be docked onto...* | The node is floating | Dock it onto the objective (or Spawn Kerbal) it's for |
 
 See [Core Concepts: Reading the graph](Core-Concepts#reading-the-graph) and
@@ -166,8 +167,15 @@ version; decline or cancel them, or wait for a new offer.
 **A node I want isn't in the sidebar.** Nodes that can't become a contract are hidden. Mod nodes only show when the mod
 is installed. See the [Node Index](Node-Index).
 
-**There are two "Vessel Destroyed" nodes.** The stock one is a failure condition only; the Contract Builder's is an
-objective. Hover over them to tell them apart. See [Vessel nodes](Nodes-Vessel#vessel-destroyed-objective).
+**Vessel Destroyed or Vessel Lost (Fail)?** Vessel Destroyed is an objective (destroy the vessel, e.g. an impactor).
+Vessel Lost (Fail) is the Mission Builder's own Vessel Destroyed node, renamed: it only works as a failure condition.
+See [Vessel nodes](Nodes-Vessel#vessel-lost-fail).
+
+**There's no search box in the node list.** It searched every Mission Builder node, including ones a contract can't
+use, so it's hidden. Browse the categories, or use the [Node Index](Node-Index).
+
+**A node won't dock.** Only some nodes dock, and only onto certain nodes: see
+[Core Concepts: Docking](Core-Concepts#docking-docking-nodes-not-vessels). Objectives are connected with arrows.
 
 **Where are my projects?** In `<KSP>\ContractBuilder\`, separate from the Mission Builder's `Missions\` folder. They
 appear under **My Contracts** in the Open dialog.

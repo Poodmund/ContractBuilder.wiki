@@ -65,7 +65,7 @@ Give several contracts the same **tag** (e.g. `relay`) in Contract Settings. The
   once* 1. (An inverted "CurrentlyActive, ByTag relay" requirement would also match the contract itself once it's
   accepted, and Contract Configurator keeps checking contract requirements on active contracts.)
 
-Tags also work across packs: a tag is just a word, so use distinctive ones (`pood-relay`).
+Tags also work across packs: a tag is just a word, so use distinctive ones (`MyCustomContractTag-relay`).
 
 ---
 
