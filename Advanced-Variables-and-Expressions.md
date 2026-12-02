@@ -1,18 +1,23 @@
-Stock contracts feel fresh because they pick a **different body, biome or place** each time. Contract Builder
-contracts can do the same with **Contract Variables**, and react to the career so far with **expressions** and
-**counters**.
+Stock contracts feel fresh because they pick a **different body, biome or place** each time. Contract Builder contracts can do the same with **Contract Variables**, and react to the career so far with **expressions** and **counters**.
 
-**Contents:** [How variables work](#how-variables-work) · [Where variables can be used](#where-variables-can-be-used) ·
-[Choosing values](#choosing-values) · [Repeat values and missing values](#repeat-values-and-missing-values) ·
-[Generic titles](#generic-titles) · [Random positions](#random-positions) · [Counters](#counters) ·
-[Expression recipes](#expression-recipes) · [Limits](#limits) · [Debugging](#debugging)
+**Contents:**
+
+- [How variables work](#how-variables-work)
+- [Where variables can be used](#where-variables-can-be-used)
+- [Choosing values](#choosing-values)
+- [Repeat values and missing values](#repeat-values-and-missing-values)
+- [Generic titles](#generic-titles)
+- [Random positions](#random-positions)
+- [Counters](#counters)
+- [Expression recipes](#expression-recipes)
+- [Limits](#limits)
+- [Debugging](#debugging)
 
 ---
 
 ## How variables work
 
-A Contract Variable is worked out by Contract Configurator **when it offers the contract**, and stays fixed for that
-offer (and the accepted contract). Two offers can get two different values.
+A Contract Variable is worked out by Contract Configurator **when it offers the contract**, and stays fixed for that offer (and the accepted contract). Two offers can get two different values.
 
 ```
 Contract Variable "target" = a body orbited but not landed on
@@ -23,8 +28,7 @@ Landed Vessel + Use Variables(body = @/target)  →  "Land on Duna"
 Contract Settings target body = @/target  →  rewards scaled for Duna
 ```
 
-In the exported config, each variable is a `DATA` node (or `DATA_EXPAND` for *One contract each*); everything that
-uses it refers to `@/name`. See [Under the Hood](Advanced-Under-the-Hood).
+In the exported config, each variable is a `DATA` node (or `DATA_EXPAND` for *One contract each*); everything that uses it refers to `@/name`. See [Under the Hood](Advanced-Under-the-Hood).
 
 ---
 
@@ -67,9 +71,7 @@ Numeric settings on objectives (altitudes, amounts, rewards) can't use variables
 | HomeMoon | A moon of the home world |
 | HomeWorld | The home world |
 
-**OneOf or OneContractEach?** OneOf makes **one** contract whose body varies between offers. OneContractEach makes
-**several** contracts at once, each with its own value, named `CB_<Name>.<value>`, offered and completed separately.
-Use OneContractEach for "a contract for each moon" and OneOf for "a contract about some moon".
+**OneOf or OneContractEach?** OneOf makes **one** contract whose body varies between offers. OneContractEach makes **several** contracts at once, each with its own value, named `CB_<Name>.<value>`, offered and completed separately. Use OneContractEach for "a contract for each moon" and OneOf for "a contract about some moon".
 
 ---
 
@@ -85,30 +87,22 @@ Use OneContractEach for "a contract for each moon" and OneOf for "a contract abo
 
 With a **repeatable** contract, NotWhileActive gives "one body at a time"; NeverRepeat gives "each body once".
 
-With Repeat values set, presets and *OneOf* lists are exported with Contract Configurator's `SelectUnique()` instead
-of `Random()`, so it picks among the values not used yet rather than picking at random and then rejecting a repeat.
-If you write your own **Expression** for a variable with Repeat values set, end it with `.SelectUnique()` rather than
-`.Random()` for the same reason.
+With Repeat values set, presets and *OneOf* lists are exported with Contract Configurator's `SelectUnique()` instead of `Random()`, so it picks among the values not used yet rather than picking at random and then rejecting a repeat. If you write your own **Expression** for a variable with Repeat values set, end it with `.SelectUnique()` rather than `.Random()` for the same reason.
 
-**No value:** if a variable can't find a value (no body left that's orbited-but-not-landed), the contract **isn't
-offered**. Fill in **Requirement text** to make this visible in Mission Control as a requirement (e.g. "There is a
-body you have orbited but not landed on").
+**No value:** if a variable can't find a value (no body left that's orbited-but-not-landed), the contract **isn't offered**. Fill in **Requirement text** to make this visible in Mission Control as a requirement (e.g. "There is a body you have orbited but not landed on").
 
 ---
 
 ## Generic titles
 
-Contract Configurator shows contracts in some places before their variables are worked out, so a title or description
-that uses `@/name` also needs a **generic** version without it. The export makes one for you, replacing each `@/name`
-with the variable's **Wording when unknown** (default "a celestial body", "a biome", "a set amount", "a set value"):
+Contract Configurator shows contracts in some places before their variables are worked out, so a title or description that uses `@/name` also needs a **generic** version without it. The export makes one for you, replacing each `@/name` with the variable's **Wording when unknown** (default "a celestial body", "a biome", "a set amount", "a set value"):
 
 ```
 Title:          Uncharted Landing: @/target
 Generic title:  Uncharted Landing: an uncharted world
 ```
 
-You can write your own in Contract Settings (*Generic title* / *Generic description*). They must be plain text: no
-`@/`. *One contract each* variables are fixed per contract, so they don't need this.
+You can write your own in Contract Settings (*Generic title* / *Generic description*). They must be plain text: no `@/`. *One contract each* variables are fixed per contract, so they don't need this.
 
 ---
 
@@ -132,12 +126,9 @@ Number variables with **Range** + **Use Variables** on Go To / Fly Through / Spa
 
 (Longitude degrees shrink towards the poles; near the equator they're the same.)
 
-**Share a position** between nodes by using the same variables: *Mun Rescue Expedition* puts the stranded Kerbal and
-the "Reach Jedmund" waypoint at the same random spot.
+**Share a position** between nodes by using the same variables: *Mun Rescue Expedition* puts the stranded Kerbal and the "Reach Jedmund" waypoint at the same random spot.
 
-**Watch out:** a random spot can land in water, a crater or on a cliff. Keep ranges modest, and avoid centres near
-coasts unless water is fine. Visit Location's *RandomOnBody* / *NearKnownPlace* is an alternative where Contract
-Configurator picks the spot (with an *Allow spots on water* option).
+**Watch out:** a random spot can land in water, a crater or on a cliff. Keep ranges modest, and avoid centres near coasts unless water is fine. Visit Location's *RandomOnBody* / *NearKnownPlace* is an alternative where Contract Configurator picks the spot (with an *Allow spots on water* option).
 
 ---
 
@@ -157,10 +148,8 @@ In expressions (and texts), a counter is written `$name`.
 
 - **Unlock a finale:** each of five contracts adds 1 to `munProgram`; the finale requires `munProgram` at least 5.
 - **Escalating difficulty:** a repeatable contract adds 1 each time; separate "harder" versions require 3+ and 6+.
-- **Penalty memory:** Change Counter on a **Fail** end (`stationsLost` +1); a cautious agency's contracts require
-  `stationsLost` below 2.
-- **Mutually exclusive paths:** contract A sets `route` to 1, contract B sets it to 2; follow-ups require `route`
-  exactly 1 or 2.
+- **Penalty memory:** Change Counter on a **Fail** end (`stationsLost` +1); a cautious agency's contracts require `stationsLost` below 2.
+- **Mutually exclusive paths:** contract A sets `route` to 1, contract B sets it to 2; follow-ups require `route` exactly 1 or 2.
 
 ---
 
@@ -203,31 +192,25 @@ Expressions use Contract Configurator's expression language. A few building bloc
 
 Always give **Requires: Expression** a *Custom text*, or the player sees "Special conditions are met".
 
-Full reference: Contract Configurator's wiki, *Expressions* and the type pages (*CelestialBody Type*, *Biome Type*,
-*List Type*): <https://github.com/jrossignol/ContractConfigurator/wiki/Expressions>.
+Full reference: Contract Configurator's wiki, *Expressions* and the type pages (*CelestialBody Type*, *Biome Type*, *List Type*): <https://github.com/jrossignol/ContractConfigurator/wiki/Expressions>.
 
 ---
 
 ## Limits
 
 - **Orbit Slot** needs a fixed body (its orbit is worked out from the body's size at export).
-- The export can't check a variable body's atmosphere or ocean, so "Flying" or "Splashed" on a variable body is left
-  for Contract Configurator, and an objective that's impossible on the picked body can never be completed. Use a
-  preset like AnyWithAtmosphere, or a Where() clause, to keep the choices sensible.
+- The export can't check a variable body's atmosphere or ocean, so "Flying" or "Splashed" on a variable body is left for Contract Configurator, and an objective that's impossible on the picked body can never be completed. Use a preset like AnyWithAtmosphere, or a Where() clause, to keep the choices sensible.
 - **Fly Through** with variable positions keeps the height above the terrain worked out at the node's fixed spot.
-- Expressions are checked by Contract Configurator, not by the export. A typo shows up as a load error in the Alt+F10
-  window.
+- Expressions are checked by Contract Configurator, not by the export. A typo shows up as a load error in the Alt+F10 window.
 
 ---
 
 ## Debugging
 
 1. **Export report:** notes how each variable was exported and which generic texts were made.
-2. **The `.cfg`:** look for the `DATA` nodes near the top of the contract; that's exactly what Contract Configurator
-   evaluates.
-3. **Alt+F10:** a contract with a bad expression fails to load and shows the error. A contract that loads but isn't
-   offered is often a variable with no value; give it *Requirement text* so it shows up as an unmet requirement.
+2. **The `.cfg`:** look for the `DATA` nodes near the top of the contract; that's exactly what Contract Configurator evaluates.
+3. **Alt+F10:** a contract with a bad expression fails to load and shows the error. A contract that loads but isn't offered is often a variable with no value; give it *Requirement text* so it shows up as an unmet requirement.
 
-**Related:** [Contract Variable](Nodes-Contract-Setup#contract-variable),
-[Use Variables](Nodes-Contract-Setup#use-variables),
-[Uncharted Landing walkthrough](Template-Walkthroughs#uncharted-landing-variables)
+### Related
+
+[Contract Variable](Nodes-Contract-Setup#contract-variable) · [Use Variables](Nodes-Contract-Setup#use-variables) · [Uncharted Landing walkthrough](Template-Walkthroughs#uncharted-landing-variables)

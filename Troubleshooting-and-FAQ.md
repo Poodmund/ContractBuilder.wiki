@@ -12,24 +12,16 @@
 
 Work through these in order.
 
-1. **Is this the first export in this KSP install?** The first one needs a **restart** so Contract Configurator can
-   load the Contract Builder's contract group. After that, exports load into the running game.
+1. **Is this the first export in this KSP install?** The first one needs a **restart** so Contract Configurator can load the Contract Builder's contract group. After that, exports load into the running game.
 2. **Is it a Career game?** Contracts only exist in Career mode.
 3. **Open Contract Configurator's debug window (Alt+F10).** Find your contract (`CB_<Name>`).
    - **Red, or listed with errors:** it failed to load. The message says why (see [Problems in game](#problems-in-game)).
-   - **Loaded, but requirements not met:** expand it to see which requirement is failing. Remember that requirements
-     are about the *career*: "Body Milestone: Orbit, Mun" needs the Mun to have been orbited in *this* save.
-   - **Not listed at all:** check the files exist in `GameData\ContractBuilder\Contracts\<Name>\` (or the Contract
-     Group node's *Folder in GameData*). A contract that uses
-     SCANsat, RemoteTech or Kerbalism nodes is skipped entirely when that mod isn't installed; a contract using
-     **Vessel Has Antenna** is skipped when RemoteTech *is* installed.
-4. **Contract Configurator offers contracts over time.** Time-warp a little, or decline some other offers to make room.
-   Mission Control only shows a limited number of offers for each prestige level.
+   - **Loaded, but requirements not met:** expand it to see which requirement is failing. Remember that requirements are about the *career*: "Body Milestone: Orbit, Mun" needs the Mun to have been orbited in *this* save.
+   - **Not listed at all:** check the files exist in `GameData\ContractBuilder\Contracts\<Name>\` (or the Contract Group node's *Folder in GameData*). A contract that uses SCANsat, RemoteTech or Kerbalism nodes is skipped entirely when that mod isn't installed; a contract using **Vessel Has Antenna** is skipped when RemoteTech *is* installed.
+4. **Contract Configurator offers contracts over time.** Do a scene change, time-warp a little, or decline some other offers to make room. Mission Control only shows a limited number of offers for each prestige level.
 5. **Already completed?** Contracts are one-off unless **Repeatable** is on in Contract Settings.
-6. **Group limits:** a Contract Group with *Max. at once* 1 won't offer a second contract of the group while one is
-   active.
-7. **Variables:** a contract whose variable can't find a value (e.g. "a body orbited but not landed on" when there
-   isn't one) isn't offered.
+6. **Group limits:** a Contract Group with *Max. at once* 1 won't offer a second contract of the group while one is active.
+7. **Variables:** a contract whose variable can't find a value (e.g. "a body orbited but not landed on" when there isn't one) isn't offered.
 
 > 📷 **Screenshot – `faq-cc-debug-requirements.png`:** The Alt+F10 window with a `CB_` contract expanded and one
 > requirement shown as not met.
@@ -53,8 +45,7 @@ Errors stop the export. **Contract Validation Report** lists them and highlights
 | *This objective is docked onto '...'* | An objective is docked onto another node (possible in projects made with an earlier version) | Drag it off and connect it with an arrow |
 | *Objective Options / Use Variables must be docked onto...* | The node is floating | Dock it onto the objective (or Spawn Kerbal) it's for |
 
-See [Core Concepts: Reading the graph](Core-Concepts#reading-the-graph) and
-[Logic groups](Nodes-Logic-and-Flow#the-logic-groups).
+See [Core Concepts: Reading the graph](Core-Concepts#reading-the-graph) and [Logic groups](Nodes-Logic-and-Flow#the-logic-groups).
 
 ### Vessels
 
@@ -93,9 +84,7 @@ See [Advanced: Failure, Timing and Limits](Advanced-Failure-and-Timing).
 
 ### Fields
 
-Messages that start with a node's name (*Vessel Has Parts: 'at most' is lower than 'at least'*, *Change Counter: the
-counter name must start with a letter...*, *Orbit Slot: the slot name 'X' is already used in this contract*) point to a setting on that
-node. Click the highlighted node and fix the field.
+Messages that start with a node's name (*Vessel Has Parts: 'at most' is lower than 'at least'*, *Change Counter: the counter name must start with a letter...*, *Orbit Slot: the slot name 'X' is already used in this contract*) point to a setting on that node. Click the highlighted node and fix the field.
 
 ### Variables
 
@@ -113,13 +102,10 @@ node. Click the highlighted node and fix the field.
 
 Warnings and notes **don't stop the export**. They tell you something was adjusted. Common ones:
 
-- *Removing funds when 'X' is completed can't be exported* → objectives can only pay. Use a penalty in Contract
-  Settings instead.
-- *Unlocking parts happens when the contract is completed, not at this point* → Unlock Part / Unlock Tech always
-  happen at completion.
+- *Removing funds when 'X' is completed can't be exported* → objectives can only pay. Use a penalty in Contract Settings instead.
+- *Unlocking parts happens when the contract is completed, not at this point* → Unlock Part / Unlock Tech always happen at completion.
 - *X has no atmosphere, so 'FlyingLow' was changed to 'InSpaceLow'* → science situations on airless bodies.
-- *Orbit converted to Ap ... Pe ... (from 90% accuracy). Check this matches your intent.* → the stock Orbit node
-  becomes apoapsis/periapsis ranges; check the numbers, or use Reach Orbit for exact limits.
+- *Orbit converted to Ap ... Pe ... (from 90% accuracy). Check this matches your intent.* → the stock Orbit node becomes apoapsis/periapsis ranges; check the numbers, or use Reach Orbit for exact limits.
 - *This spawn is reachable from several branches; it happens on the first one only.*
 
 Everything is also written to `export-report.txt` in the contract's folder.
@@ -128,55 +114,35 @@ Everything is also written to `export-report.txt` in the contract's folder.
 
 ## Problems in game
 
-**Contract Configurator shows a load error for my contract.** Open the Alt+F10 window and read the message, then check
-`KSP.log` for lines with `ContractConfigurator` near your contract's name. Lines from the Contract Builder itself start
-with `[ContractBuilder]`. If the export succeeded but CC rejects it, it's probably a Contract Builder bug; please
-report it (see below).
+**Contract Configurator shows a load error for my contract.** Open the Alt+F10 window and read the message, then check `KSP.log` for lines with `ContractConfigurator` near your contract's name. Lines from the Contract Builder itself start with `[ContractBuilder]`. If the export succeeded but CC rejects it, it's probably a Contract Builder bug; please report it (see below).
 
-**"unexpected attribute 'vessel'" warning in the log.** Harmless. Contract Configurator logs it for its
-*IsNotVessel* check, which the Contract Builder uses for **Not That Vessel** and for keeping Contract Vessels apart.
-The check works.
+**"unexpected attribute 'vessel'" warning in the log.** Harmless. Contract Configurator logs it for its *IsNotVessel* check, which the Contract Builder uses for **Not That Vessel** and for keeping Contract Vessels apart.
 
-**An objective completed and then un-completed.** Objectives in a chain lock once completed, but objectives in an
-**unconnected** (any time) set, or inside a logic group, keep being checked. For "do this at some point", put it in a
-chain or set **Lock when complete** in its Objective Options.
+**An objective completed and then un-completed.** Objectives in a chain lock once completed, but objectives in an **unconnected** (any time) set, or inside a logic group, keep being checked. For "do this at some point", put it in a chain or set **Lock when complete** in its Objective Options.
 
-**The contract completed with the wrong vessel.** An objective with *Active Vessel* counts whatever the player is
-flying, and each step can be done by a different craft, even in a chain. To tie steps to one craft, pick the same
-**Contract Vessel** in each of them, or put them in a logic group with *Same vessel for all*. See
-[Vessel Tracking](Advanced-Vessel-Tracking).
+**The contract completed with the wrong vessel.** An objective with *Active Vessel* counts whatever the player is flying, and each step can be done by a different craft, even in a chain. To tie steps to one craft, pick the same **Contract Vessel** in each of them, or put them in a logic group with *Same vessel for all*. See [Vessel Tracking](Advanced-Vessel-Tracking).
 
-**The spawned vessel / Kerbal didn't appear.** Spawns happen when the contract is **accepted** (or the objective before
-them completes), not when it's offered. Check `KSP.log` for craft file errors. If you moved the contract folder, the
-craft path no longer matches (see [Sharing Contracts](Sharing-Contracts#where-players-put-the-files)).
+**The spawned vessel / Kerbal didn't appear.** Spawns happen when the contract is **accepted** (or the objective before them completes), not when it's offered. Check `KSP.log` for craft file errors. If you moved the contract folder, the craft path no longer matches (see [Sharing Contracts](Sharing-Contracts#where-players-put-the-files)).
 
 **The orbit slot markers vanished.** If the game's *maximum persistent debris* setting is 0, KSP may clear them.
 
-**My changes don't show.** Re-export after every change. Contracts already **offered** or **accepted** keep their old
-version; decline or cancel them, or wait for a new offer.
+**My changes don't show.** Re-export after every change. Contracts already **offered** or **accepted** keep their old version; decline or cancel them, or wait for a new offer.
 
 ---
 
 ## The editor
 
-**The Contract Builder button is missing from the main menu.** Check that Making History is installed, and that
-`GameData` contains `ContractBuilder` and Harmony (`000_Harmony`).
+**The Contract Builder button is missing from the main menu.** Check that Making History is installed, and that `GameData` contains `ContractBuilder` and Harmony (`000_Harmony`).
 
-**A node I want isn't in the sidebar.** Nodes that can't become a contract are hidden. Mod nodes only show when the mod
-is installed. See the [Node Index](Node-Index).
+**A node I want isn't in the sidebar.** Nodes that can't become a contract are hidden. Mod nodes only show when the mod is installed. See the [Node Index](Node-Index).
 
-**Vessel Destroyed or Vessel Lost (Fail)?** Vessel Destroyed is an objective (destroy the vessel, e.g. an impactor).
-Vessel Lost (Fail) is the Mission Builder's own Vessel Destroyed node, renamed: it only works as a failure condition.
-See [Vessel nodes](Nodes-Vessel#vessel-lost-fail).
+**Vessel Destroyed or Vessel Lost (Fail)?** Vessel Destroyed is an objective (destroy the vessel, e.g. an impactor). Vessel Lost (Fail) is the Mission Builder's own Vessel Destroyed node, renamed: it only works as a failure condition. See [Vessel nodes](Nodes-Vessel#vessel-lost-fail).
 
-**There's no search box in the node list.** It searched every Mission Builder node, including ones a contract can't
-use, so it's hidden. Browse the categories, or use the [Node Index](Node-Index).
+**There's no search box in the node list.** The search box also returned Mission Builder nodes, including ones a contract can't use, so it's hidden. Browse the categories, or use the [Node Index](Node-Index).
 
-**A node won't dock.** Only some nodes dock, and only onto certain nodes: see
-[Core Concepts: Docking](Core-Concepts#docking-docking-nodes-not-vessels). Objectives are connected with arrows.
+**A node won't dock.** Only some nodes dock, and only onto certain nodes: see [Core Concepts: Docking](Core-Concepts#docking-docking-nodes-not-vessels). Objectives are connected with arrows.
 
-**Where are my projects?** In `<KSP>\ContractBuilder\`, separate from the Mission Builder's `Missions\` folder. They
-appear under **My Contracts** in the Open dialog.
+**Where are my projects?** In `<KSP>\ContractBuilder\`, separate from the Mission Builder's `Missions\` folder. They appear under **My Contracts** in the Open dialog.
 
 ---
 
@@ -186,23 +152,19 @@ appear under **My Contracts** in the Open dialog.
 No. Only Contract Configurator (and SCANsat, RemoteTech or Kerbalism if the contract uses their nodes).
 
 **Can I edit the exported .cfg by hand?**
-Yes; it's an ordinary Contract Configurator config. But the next export from the Contract Builder overwrites it, and
-the Contract Builder can't import a `.cfg`. If you hand-edit, keep a copy elsewhere.
+Yes; it's an ordinary Contract Configurator config. But the next export from the Contract Builder overwrites it, and the Contract Builder can't import a `.cfg`. If you hand-edit, keep a copy elsewhere.
 
 **Can I convert an existing Contract Configurator contract into a Contract Builder project?**
 No; the Contract Builder only exports.
 
 **Can I use my Mission Builder missions?**
-The Contract Builder keeps its projects separately. Mission Builder nodes that have contract equivalents are
-available, so you can rebuild a mission as a contract.
+The Contract Builder keeps its projects separately. Mission Builder nodes that have contract equivalents are available, so you can rebuild a mission as a contract.
 
 **Why do my contract's rewards look different in game?**
 Contract Configurator scales rewards by the **target body** and the game's difficulty settings, like stock contracts.
 
 **How do I make a contract that's offered only once something else has happened?**
-Requirements: [Requires: Contract](Nodes-Requirements#requires-contract), [Requires: Counter](Nodes-Requirements#requires-counter),
-[Requires: Body Milestone](Nodes-Requirements#requires-body-milestone) and others. See
-[Contract Chains](Advanced-Contract-Chains).
+Requirements: [Requires: Contract](Nodes-Requirements#requires-contract), [Requires: Counter](Nodes-Requirements#requires-counter), [Requires: Body Milestone](Nodes-Requirements#requires-body-milestone) and others. See [Contract Chains](Advanced-Contract-Chains).
 
 **How do I make the player do something "within 30 days"?**
 The Contract Settings **deadline**, or a **Countdown** node. See [Failure, Timing and Limits](Advanced-Failure-and-Timing).
@@ -226,5 +188,4 @@ Open an issue at <https://github.com/Poodmund/ContractBuilder/issues> with:
 2. The project folder (from `<KSP>\ContractBuilder\`), or the template you started from.
 3. The exported `.cfg` and `export-report.txt`, if the export ran.
 4. `KSP.log` (in the KSP folder), especially lines starting `[ContractBuilder]` and any `ContractConfigurator` errors.
-5. Your KSP, Contract Configurator and Contract Builder versions, and any related mods (SCANsat, RemoteTech,
-   Kerbalism).
+5. Your KSP, Contract Configurator and Contract Builder versions, and any related mods (SCANsat, RemoteTech, Kerbalism).

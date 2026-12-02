@@ -1,12 +1,16 @@
-One contract is a mission. Several contracts that unlock each other are a **programme**: a storyline, a space station
-that grows, a network that gets bigger. This page covers the tools for linking contracts and the patterns that use
-them.
+One contract is a mission. Several contracts that unlock each other are a **programme**: a storyline, a space station that grows, a network that gets bigger. This page covers the tools for linking contracts and the patterns that use them.
 
-**Contents:** [The tools](#the-tools) · [Internal names](#internal-names-and-why-titles-matter) ·
-[Pattern: a linear story](#pattern-a-linear-story) · [Pattern: a family of contracts](#pattern-a-family-of-contracts) ·
-[Pattern: counting achievements](#pattern-counting-achievements) ·
-[Pattern: a vessel that lives on](#pattern-a-vessel-that-lives-on) · [Pattern: branching story](#pattern-branching-story) ·
-[Groups and pacing](#groups-and-pacing) · [Story contracts](#story-contracts) · [Testing a chain](#testing-a-chain)
+**Contents:**
+- [The tools](#the-tools)
+- [Internal names](#internal-names-and-why-titles-matter)
+- [Pattern: a linear story](#pattern-a-linear-story)
+- [Pattern: a family of contracts](#pattern-a-family-of-contracts)
+- [Pattern: counting achievements](#pattern-counting-achievements)
+- [Pattern: a vessel that lives on](#pattern-a-vessel-that-lives-on)
+- [Pattern: branching story](#pattern-branching-story) ·
+- [Groups and pacing](#groups-and-pacing)
+- [Story contracts](#story-contracts)
+- [Testing a chain](#testing-a-chain)
 
 ---
 
@@ -26,9 +30,7 @@ them.
 
 ## Internal names (and why titles matter)
 
-Every exported contract has an internal name, `CB_` + the title without spaces or punctuation:
-"Mun Program 1: First Steps" becomes `CB_MunProgram1FirstSteps`. The export window shows it. **Requires: Contract**
-(ByName) uses this name, so:
+Every exported contract has an internal name, `CB_` + the title without spaces or punctuation: "Mun Program 1: First Steps" becomes `CB_MunProgram1FirstSteps`. The export window shows it. **Requires: Contract** (ByName) uses this name, so:
 
 - Set your titles before building the chain, and don't change them afterwards.
 - With *One contract each* variables, each contract is `CB_<Name>.<value>`.
@@ -43,14 +45,12 @@ CB_MunProgram1  ──►  CB_MunProgram2  ──►  CB_MunProgram3
 (orbit the Mun)      (land on the Mun)    (build a base)
 ```
 
-Each contract after the first has **Requires: Contract** → Completed, ByName, the previous contract. Add
-*Wait after completion* (e.g. 10 days) for breathing room between chapters.
+Each contract after the first has **Requires: Contract** → Completed, ByName, the previous contract. Add *Wait after completion* (e.g. 10 days) for breathing room between chapters.
 
 > 📷 **Screenshot – `adv-chain-requires-contract.png`:** The Requires: Contract pane in contract 2, set to Completed,
 > ByName, `CB_MunProgram1`, Wait after completion 10.
 
-**Tip:** put the chapter number in the title ("Mun Program 2: Boots on the Ground") so the internal names sort and
-read clearly.
+**Tip:** put the chapter number in the title ("Mun Program 2: Boots on the Ground") so the internal names sort and read clearly.
 
 ---
 
@@ -59,9 +59,7 @@ read clearly.
 Give several contracts the same **tag** (e.g. `relay`) in Contract Settings. Then:
 
 - **"After any 3 relay contracts":** Requires: Contract → Completed, ByTag `relay`, Times completed at least 3.
-- **"Only one relay contract at a time":** put them in one [Contract Group](#groups-and-pacing) with *Max. at
-  once* 1. (An inverted "CurrentlyActive, ByTag relay" requirement would also match the contract itself once it's
-  accepted, and Contract Configurator keeps checking contract requirements on active contracts.)
+- **"Only one relay contract at a time":** put them in one [Contract Group](#groups-and-pacing) with *Max. at once* 1. (An inverted "CurrentlyActive, ByTag relay" requirement would also match the contract itself once it's accepted, and Contract Configurator keeps checking contract requirements on active contracts.)
 
 Tags also work across packs: a tag is just a word, so use distinctive ones (`MyCustomContractTag-relay`).
 
@@ -77,8 +75,7 @@ Weather Satellite (repeatable)                 Weather Network Bonus
   Requires: Counter weatherSatellites < 3
 ```
 
-See the [walkthrough](Template-Walkthroughs#weather-satellite-and-weather-network-bonus-counters). Counters can also
-be **set** (stage numbers: `stationStage = 2`) or **subtracted** (a resource the player "spends").
+See the [walkthrough](Template-Walkthroughs#weather-satellite-and-weather-network-bonus-counters). Counters can also be **set** (stage numbers: `stationStage = 2`) or **subtracted** (a resource the player "spends").
 
 ---
 
@@ -91,16 +88,13 @@ Kerbin Station Core                        Kerbin Station Resupply (repeatable)
   build it ...                               Supply Ship rendezvous with Kerbin Station
 ```
 
-Further ideas on the same station: **crew rotation** (Vessel Has Astronauts on *Kerbin Station*, at least 4),
-**expansion** (Vessel Crew Capacity on *Kerbin Station*, at least 12, and Vessel Has Parts for a lab), or a
-**science module** delivered and docked.
+Further ideas on the same station: **crew rotation** (Vessel Has Astronauts on *Kerbin Station*, at least 4), **expansion** (Vessel Crew Capacity on *Kerbin Station*, at least 12, and Vessel Has Parts for a lab), or a **science module** delivered and docked.
 
 **Good to know:**
 
 - The name must match exactly.
 - If the vessel is destroyed or recovered, follow-ups stop being offered.
-- An expansion contract may want **Requires: Contract** (Completed, ByName, the Core contract) as well, so it waits
-  for the core to be finished, not just to exist.
+- An expansion contract may want **Requires: Contract** (Completed, ByName, the Core contract) as well, so it waits for the core to be finished, not just to exist.
 
 ---
 
@@ -113,12 +107,9 @@ Let the player choose a direction, and remember the choice:
 3. Each requires `baseRoute` **exactly 0**, so once one is accepted, the other disappears.
 4. Follow-ups require `baseRoute` exactly 1 (Mun line) or exactly 2 (Minmus line).
 
-This works because Contract Configurator re-checks requirements of contracts that are still on **offer**: the
-moment one route is accepted, the other offer is withdrawn. Counter requirements aren't re-checked on the
-**accepted** contract (unless you set *Check while active* to KeepChecking), so it doesn't cancel itself.
+This works because Contract Configurator re-checks requirements of contracts that are still on **offer**: the moment one route is accepted, the other offer is withdrawn. Counter requirements aren't re-checked on the **accepted** contract (unless you set *Check while active* to KeepChecking), so it doesn't cancel itself.
 
-**Careful:** if the accepted contract **fails**, the choice is still recorded. Add a Change Counter (Set, 0) on its
-**Fail** end to reopen the choice.
+**Careful:** if the accepted contract **fails**, the choice is still recorded. Add a Change Counter (Set, 0) on its **Fail** end to reopen the choice.
 
 ---
 
@@ -130,15 +121,13 @@ Put a programme's contracts in one **Contract Group** (same group name in each):
 - **Max. completions:** a cap for the whole programme.
 - **Display name and agency:** the programme shows under its own name, with its own agency.
 
-Per contract, Contract Settings adds **Repeatable**, **Repeat limit**, **Max offered/active at once**,
-**Prestige** and **offer expiry** to control how often each one shows up.
+Per contract, Contract Settings adds **Repeatable**, **Repeat limit**, **Max offered/active at once**, **Prestige** and **offer expiry** to control how often each one shows up.
 
 ---
 
 ## Story contracts
 
-- **Accept automatically** (Contract Settings): the contract is accepted the moment it's offered and never appears as
-  an offer. Good for "the next chapter has begun" contracts that follow a completed one.
+- **Accept automatically** (Contract Settings): the contract is accepted the moment it's offered and never appears as an offer. Good for "the next chapter has begun" contracts that follow a completed one.
 - **Can be declined / Can be cancelled** off: for chapters the player shouldn't skip.
 - **Dialog Message** docked to Start, and **Message Inbox** on Success, carry the story.
 - **Unlock Part**, **Experimental Part** and **Give Craft File** reward the player with new tools for the next chapter.
@@ -148,10 +137,10 @@ Per contract, Contract Settings adds **Repeatable**, **Repeat limit**, **Max off
 ## Testing a chain
 
 1. Export every contract in the chain.
-2. In a **test career**, use the Alt+F10 window: it lists each contract's requirements and whether they're met.
-   Contract Configurator's debug tools can also complete or offer contracts directly; see its documentation.
+2. In a **test career**, use the Alt+F10 window: it lists each contract's requirements and whether they're met. Contract Configurator's debug tools can also complete or offer contracts directly; see its documentation.
 3. Check the internal names in the export windows match what your Requires: Contract nodes expect.
 4. Play each link once in order. Check the counters by looking at contracts that require them.
 
-**Related:** [Requirements](Nodes-Requirements), [Sharing Contracts](Sharing-Contracts#making-a-contract-pack),
-[Vessel Tracking](Advanced-Vessel-Tracking)
+### Related
+
+[Requirements](Nodes-Requirements) · [Sharing Contracts](Sharing-Contracts#making-a-contract-pack) · [Vessel Tracking](Advanced-Vessel-Tracking)

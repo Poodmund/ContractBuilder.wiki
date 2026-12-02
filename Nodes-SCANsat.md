@@ -1,9 +1,6 @@
-**Category: SCANsat.** These nodes appear only when [SCANsat](https://forum.kerbalspaceprogram.com/topic/87351-scansat/)
-is installed. Contract Configurator's SCANsat support is built into Contract Configurator itself; the player needs
-SCANsat installed too.
+**Category: SCANsat.** These nodes appear only when [SCANsat](https://forum.kerbalspaceprogram.com/topic/72679-1) is installed. Contract Configurator's SCANsat support is built into Contract Configurator itself; the player needs SCANsat installed too.
 
-A contract that uses **any** of these nodes is exported to load **only in games with SCANsat** (`NEEDS[SCANsat]`), so
-it's silently skipped elsewhere instead of showing up as a broken contract.
+A contract that uses **any** of these nodes is exported to load **only in games with SCANsat** (`NEEDS[SCANsat]`), so it's silently skipped elsewhere instead of showing up as a broken contract.
 
 | Node | Kind | In one line |
 |---|---|---|
@@ -11,15 +8,13 @@ it's silently skipped elsewhere instead of showing up as a broken contract.
 | [Requires: SCANsat Coverage](#requires-scansat-coverage) | Requirement | Offer while a body's coverage is within a range |
 | [Requires: SCANsat Location Scanned](#requires-scansat-location-scanned) | Requirement | Offer once a spot has been scanned |
 
-**Scan types:** AltimetryLoRes, AltimetryHiRes, Biome, Anomaly, AnomalyDetail, VisualLoRes, VisualHiRes,
-ResourceLoRes, ResourceHiRes.
+**Scan types:** AltimetryLoRes, AltimetryHiRes, Biome, Anomaly, AnomalyDetail, VisualLoRes, VisualHiRes, ResourceLoRes, ResourceHiRes.
 
 ---
 
 ## SCANsat: Scan Coverage
 
-A body is scanned with a scan type to a coverage percentage. **Scans by any vessel count**, so it isn't tied to a
-vessel.
+A body is scanned with a scan type to a coverage percentage. **Scans by any vessel count**, so it isn't tied to a vessel.
 
 | Field | Default | Notes |
 |---|---|---|
@@ -29,8 +24,7 @@ vessel.
 
 **Example:** *SCANsat - Kerbin Altimetry Survey*: Scan Coverage, Kerbin, AltimetryLoRes, 75%.
 
-**Several scans:** put several Scan Coverage nodes under an **All Of** with *Same vessel for all* **off** (scanning
-doesn't need one vessel). See *SCANsat - Duna Survey*.
+**Several scans:** put several Scan Coverage nodes under an **All Of** with *Same vessel for all* **off** (scanning doesn't need one vessel). See *SCANsat - Duna Survey*.
 
 > 📷 **Screenshot – `scansat-duna-graph.png`:** The *SCANsat - Duna Survey* template graph: All Of with three Scan
 > Coverage branches, and the Requirement Group (Any Of) with three Requires: SCANsat Coverage nodes on the left.
@@ -47,20 +41,17 @@ The contract is only **offered** while a body's coverage for a scan type is betw
 | Scan type | AltimetryLoRes | |
 | Minimum / Maximum coverage (%) | 0 / 100 | E.g. 0-70: only while less than 70% is mapped |
 
-**Example:** the survey templates offer a contract only while the map is incomplete: Kerbin altimetry 0-70% with an
-objective of 75%. **Set the maximum below the objective**, or the contract may be offered when it's nearly done.
+**Example:** the survey templates offer a contract only while the map is incomplete: Kerbin altimetry 0-70% with an objective of 75%. **Set the maximum below the objective**, or the contract may be offered when it's nearly done.
 
 **Good to know:** Contract Configurator only checks this when **offering** the contract, not while it's active.
 
-**Several maps:** put the requirements in a **Requirement Group** set to **Any Of** to offer the contract while *any*
-of the maps is incomplete (*SCANsat - Duna Survey*).
+**Several maps:** put the requirements in a **Requirement Group** set to **Any Of** to offer the contract while *any* of the maps is incomplete (*SCANsat - Duna Survey*).
 
 ---
 
 ## Requires: SCANsat Location Scanned
 
-The contract is only offered once a **spot** (latitude/longitude) on a body has been scanned with a scan type, or,
-with **Invert** on, only while it **hasn't** been.
+The contract is only offered once a **spot** (latitude/longitude) on a body has been scanned with a scan type, or, with **Invert** on, only while it **hasn't** been.
 
 | Field | Default | Notes |
 |---|---|---|
@@ -68,7 +59,8 @@ with **Invert** on, only while it **hasn't** been.
 | Scan type | Anomaly | |
 | Latitude / Longitude | 0 / 0 | -90 to 90 / -180 to 180 |
 
-**Example:** "Investigate the anomaly": Requires: SCANsat Location Scanned (Mun, Anomaly, at the anomaly's coordinates)
-plus a Visit Location objective at the same spot. The contract appears once the player's scanners have spotted it.
+**Example:** "Investigate the anomaly": Requires: SCANsat Location Scanned (Mun, Anomaly, at the anomaly's coordinates) plus a Visit Location objective at the same spot. The contract appears once the player's scanners have spotted it.
 
-**Related:** [Requirements](Nodes-Requirements), [Visit Location](Nodes-Location-and-Orbit#visit-location)
+## Related:
+
+[Requirements](Nodes-Requirements) · [Visit Location](Nodes-Location-and-Orbit#visit-location)

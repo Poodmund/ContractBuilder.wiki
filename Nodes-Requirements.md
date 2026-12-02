@@ -1,6 +1,4 @@
-**Category: Contract.** Requirements decide **when a contract is offered**. Contract Configurator only offers the
-contract while all of its requirements are met. Requirement nodes **don't need arrows**: place them anywhere on the
-canvas.
+**Category: Contract.** Requirements decide **when a contract is offered**. Contract Configurator only offers the contract while all of its requirements are met. Requirement nodes **don't need arrows**: place them anywhere on the canvas.
 
 > 📷 **Screenshot – `node-requirements-canvas.png`:** A contract with three requirement nodes sitting unconnected
 > below the main flow (Requires: Body Milestone, Requires: Tech Researched, Requires: Facility Level), with Mission
@@ -36,8 +34,7 @@ SCANsat and RemoteTech add their own requirements; see [SCANsat](Nodes-SCANsat) 
 | **Check while active** | **Default** (Contract Configurator's choice for that requirement), **KeepChecking** (re-checked after acceptance; the contract **fails** if it stops being met), **OnlyWhenOffered** |
 | **Invert** (most requirements) | Offer only when the requirement is **not** met. Not available for Funds, Reputation, Facility Level, Expansion and Counter, as Contract Configurator doesn't allow it there; use the min/max range instead |
 
-**Tip:** leave *Check while active* on Default unless you mean it. **KeepChecking** on a funds requirement, for
-example, would fail the contract when the player spends money.
+**Tip:** leave *Check while active* on Default unless you mean it. **KeepChecking** on a funds requirement, for example, would fail the contract when the player spends money.
 
 ---
 
@@ -51,12 +48,9 @@ Offered once the player has reached a milestone at a celestial body.
 | Celestial body | Any body (or a body variable) |
 | Crew | Any, Manned, Unmanned: whether the milestone must have been reached with or without crew |
 
-**Example:** a crewed Mun landing contract that only appears after an uncrewed Mun landing: Milestone `Landing`,
-Body `Mun`, Crew `Unmanned`.
+**Example:** a crewed Mun landing contract that only appears after an uncrewed Mun landing: Milestone `Landing`, Body `Mun`, Crew `Unmanned`.
 
-**Good to know:** FlyBy, ReturnFromFlyBy and ReturnFromSurface can't target Kerbin (the game doesn't record them
-for the home world). Inverting it ("offer only if the player has **not** landed on the Mun") is a common pattern
-for "first-time" contracts.
+**Good to know:** FlyBy, ReturnFromFlyBy and ReturnFromSurface can't target Kerbin (the game doesn't record them for the home world). Inverting it ("offer only if the player has **not** landed on the Mun") is a common pattern for "first-time" contracts.
 
 ---
 
@@ -71,29 +65,28 @@ Offered once something has been researched.
 
 **Example:** a docking contract that needs docking ports: Check `PartModule`, ID `ModuleDockingNode`.
 
-**Related:** [Requires: Can Research](#requires-can-research), [Unlock Part / Unlock Tech](Nodes-Actions-and-Effects#unlock-part)
+### Related
+
+[Requires: Can Research](#requires-can-research) · [Unlock Part / Unlock Tech](Nodes-Actions-and-Effects#unlock-part)
 
 ---
 
 ## Requires: Can Research
 
-Offered while a tech node (or a part's tech node) **can** be researched: its prerequisites are done, but it isn't
-researched yet.
+Offered while a tech node (or a part's tech node) **can** be researched: its prerequisites are done, but it isn't researched yet.
 
 | Field | Values |
 |---|---|
 | Check | **TechNode** or **Part** |
 | ID(s) | Tech node IDs or part names, comma-separated |
 
-**Example:** "Prototype test" contracts that lend the player an **Experimental Part** from the next tech node, offered
-only while that node can be researched.
+**Example:** "Prototype test" contracts that lend the player an **Experimental Part** from the next tech node, offered only while that node can be researched.
 
 ---
 
 ## Requires: Contract
 
-Offered once another contract has been **completed** (optionally a number of times, or a number of days ago), or
-while another contract is **currently active**.
+Offered once another contract has been **completed** (optionally a number of times, or a number of days ago), or while another contract is **currently active**.
 
 | Field | Notes |
 |---|---|
@@ -105,11 +98,9 @@ while another contract is **currently active**.
 
 **Example (a chain):** Contract 2 of a series requires Contract 1 Completed, ByName `CB_MunProgram1`.
 
-**Example (one of a family):** give every early Mun contract the tag `mun-early` in Contract Settings. A later
-contract requires ByTag `mun-early`, Times completed at least `3`.
+**Example (one of a family):** give every early Mun contract the tag `mun-early` in Contract Settings. A later contract requires ByTag `mun-early`, Times completed at least `3`.
 
-**Good to know:** a Contract Builder contract's internal name is `CB_` + its title without spaces, as shown in the
-export window. See [Advanced: Contract Chains](Advanced-Contract-Chains).
+**Good to know:** a Contract Builder contract's internal name is `CB_` + its title without spaces, as shown in the export window. See [Advanced: Contract Chains](Advanced-Contract-Chains).
 
 ---
 
@@ -153,52 +144,43 @@ Offered when the **Astronaut Complex** (the roster, not a vessel) has a number o
 | Minimum / Maximum experience level | 0-5 |
 | At least this many / At most this many (0 = no limit) | |
 
-**Example:** a long-duration mission that needs a level-3 scientist on the roster: Trait `Scientist`, Minimum
-experience `3`, At least `1`.
+**Example:** a long-duration mission that needs a level-3 scientist on the roster: Trait `Scientist`, Minimum experience `3`, At least `1`.
 
-**Don't confuse with:** [Vessel Has Astronauts](Nodes-Kerbals#vessel-has-astronauts), an *objective* about the
-crew *on a vessel*.
+**Don't confuse with:** [Vessel Has Astronauts](Nodes-Kerbals#vessel-has-astronauts), an *objective* about the crew *on a vessel*.
 
 ---
 
 ## Requires: Career Record
 
-Offered once a career record has been set: FirstLaunch, ReachSpace, AltitudeRecord (with an altitude in metres),
-Spacewalk, RunwayLanding, KSCLanding, FirstCrewToSurvive.
+Offered once a career record has been set: FirstLaunch, ReachSpace, AltitudeRecord (with an altitude in metres), Spacewalk, RunwayLanding, KSCLanding, FirstCrewToSurvive.
 
-**Example:** early-career "test flight" contracts: Record `FirstLaunch`, **Invert** on (offered only before the
-first launch).
+**Example:** early-career "test flight" contracts: Record `FirstLaunch`, **Invert** on (offered only before the first launch).
 
 ---
 
 ## Requires: Orbital Survey
 
-Offered once an orbital resource survey of a body has been performed. Pairs with the
-[Orbital Survey](Nodes-Location-and-Orbit#orbital-survey) objective: survey first, then mine.
+Offered once an orbital resource survey of a body has been performed. Pairs with the [Orbital Survey](Nodes-Location-and-Orbit#orbital-survey) objective: survey first, then mine.
 
 ---
 
 ## Requires: Expansion
 
-Offered only if the player owns **MakingHistory** or **BreakingGround**. Useful when a contract needs that
-expansion's parts.
+Offered only if the player owns **MakingHistory** or **BreakingGround**. Useful when a contract needs that expansion's parts.
 
 ---
 
 ## Requires: Vessel Exists
 
-Offered only while a vessel **stored by another contract** still exists. Vessel key = that contract's vessel name
-(a [Contract Vessel](Nodes-Contract-Setup#contract-vessel) name, e.g. `Kerbin Station`).
+Offered only while a vessel **stored by another contract** still exists. Vessel key = that contract's vessel name (a [Contract Vessel](Nodes-Contract-Setup#contract-vessel) name, e.g. `Kerbin Station`).
 
-You rarely need this node directly: a Contract Vessel set to *Identified by an earlier contract* adds this
-requirement automatically.
+You rarely need this node directly: a Contract Vessel set to *Identified by an earlier contract* adds this requirement automatically.
 
 ---
 
 ## Requires: Counter
 
-Offered while a **counter** shared between all contracts has a certain value. Counters are changed by
-[Change Counter](Nodes-Actions-and-Effects#change-counter) and start at 0.
+Offered while a **counter** shared between all contracts has a certain value. Counters are changed by [Change Counter](Nodes-Actions-and-Effects#change-counter) and start at 0.
 
 | Field | Values |
 |---|---|
@@ -206,16 +188,13 @@ Offered while a **counter** shared between all contracts has a certain value. Co
 | Must be | AtLeast, AtMost, Exactly, Below, Above |
 | Value | |
 
-**Example:** *Weather Satellite* adds 1 to `weatherSatellites` each time it's completed and requires the counter
-**Below 3**; *Weather Network Bonus* requires it **AtLeast 3**. See the walkthrough in
-[Template Walkthroughs](Template-Walkthroughs#weather-satellite-and-weather-network-bonus-counters).
+**Example:** *Weather Satellite* adds 1 to `weatherSatellites` each time it's completed and requires the counter **Below 3**; *Weather Network Bonus* requires it **AtLeast 3**. See the walkthrough in [Template Walkthroughs](Template-Walkthroughs#weather-satellite-and-weather-network-bonus-counters).
 
 ---
 
 ## Requires: Expression
 
-Offered while a **Contract Configurator expression** is true. It's the most flexible requirement, and can use
-contract variables (`@/name`) and counters (`$name`).
+Offered while a **Contract Configurator expression** is true. It's the most flexible requirement, and can use contract variables (`@/name`) and counters (`$name`).
 
 | Field | Notes |
 |---|---|
@@ -229,8 +208,7 @@ See [Advanced: Variables and Expressions](Advanced-Variables-and-Expressions) fo
 
 ## Requirement Group
 
-Combines requirements with logic. Name the group, then type that name into the **Part of group** field of each
-member.
+Combines requirements with logic. Name the group, then type that name into the **Part of group** field of each member.
 
 | Field | Values |
 |---|---|
@@ -239,8 +217,7 @@ member.
 | Count | For AtLeast / AtMost |
 | Invert | AllOf / AnyOf only |
 
-Groups can be members of other groups (nested). Requirements and groups that aren't in a group must all be met, as
-usual.
+Groups can be members of other groups (nested). Requirements and groups that aren't in a group must all be met, as usual.
 
 **Example:** offered if the player has **either** landed on the Mun **or** landed on Minmus:
 
@@ -251,5 +228,4 @@ usual.
 > 📷 **Screenshot – `node-requirement-group.png`:** The EitherMoon example: a Requirement Group and two Body
 > Milestone requirements with "Part of group: EitherMoon" visible in the pane.
 
-**Errors you might see:** a member naming a group that doesn't exist; two groups with the same name; a group with no
-members; groups nested in a loop.
+**Errors you might see:** a member naming a group that doesn't exist; two groups with the same name; a group with no members; groups nested in a loop.

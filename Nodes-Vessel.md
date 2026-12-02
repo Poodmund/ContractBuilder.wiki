@@ -1,8 +1,6 @@
-Objectives about **what a vessel is, carries or does**: parts, antennas, seats, type, staging, docking, recovery and
-destruction. **Category: Vessel.** Nodes marked *(CB)* are added by the Contract Builder.
+Objectives about **what a vessel is, carries or does**: parts, antennas, seats, type, staging, docking, recovery and destruction. **Category: Vessel.** Nodes marked *(CB)* are added by the Contract Builder.
 
-Vessel actions (Spawn Vessel, Destroy Vessel, Change Vessel Ownership, Give Craft File) are on
-[Actions and Effects](Nodes-Actions-and-Effects).
+Vessel actions (Spawn Vessel, Destroy Vessel, Change Vessel Ownership, Give Craft File) are on [Actions and Effects](Nodes-Actions-and-Effects).
 
 | Node | In one line |
 |---|---|
@@ -22,19 +20,15 @@ Vessel actions (Spawn Vessel, Destroy Vessel, Change Vessel Ownership, Give Craf
 | [Vessel Lost (Fail)](#vessel-lost-fail) | Fail the contract if a vessel is destroyed |
 | [Destroy Target](#destroy-target) *(CB)* | A vessel spawned by the contract is destroyed |
 
-> **Vessel Destroyed or Vessel Lost (Fail)?** **Vessel Destroyed** is an **objective**: destroying the vessel is the
-> task. **Vessel Lost (Fail)** is the Mission Builder's own "Vessel Destroyed" node, renamed in the Contract Builder:
-> it only works as a **failure condition**.
+> **Vessel Destroyed or Vessel Lost (Fail)?** **Vessel Destroyed** is an **objective**: destroying the vessel is the task. **Vessel Lost (Fail)** is the Mission Builder's own "Vessel Destroyed" node, renamed in the Contract Builder: it only works as a **failure condition**.
 
 ---
 
 ## New Vessel
 
-*(CB)* The vessel must have been **launched after the contract was accepted**. Stops players using a craft already
-in orbit.
+*(CB)* The vessel must have been **launched after the contract was accepted**. Stops players using a craft already in orbit.
 
-**Example:** in an All Of (same vessel) "launch check" group, alongside the seats, parts and crew requirements, as in
-the *Mun Rescue Expedition* template.
+**Example:** in an All Of (same vessel) "launch check" group, alongside the seats, parts and crew requirements, as in the *Mun Rescue Expedition* template.
 
 ---
 
@@ -54,24 +48,20 @@ the *Mun Rescue Expedition* template.
 - "Has a drill": PartModule `ModuleResourceHarvester`.
 - "No parachutes": PartModule `ModuleParachute`, at least 0, at most 0.
 
-**Tip:** part names are the *internal* names (`mk1pod.v2`, not "Mk1 Command Pod"). Module names are the most robust
-choice, because they also match modded parts.
+**Tip:** part names are the *internal* names (`mk1pod.v2`, not "Mk1 Command Pod"). Module names are the most robust choice, because they also match modded parts.
 
 ---
 
 ## Vessel Has Antenna
 
-*(CB)* The vessel has a **transmitting** or **relay** antenna with at least (and optionally at most) a given antenna
-power, using stock **CommNet**.
+*(CB)* The vessel has a **transmitting** or **relay** antenna with at least (and optionally at most) a given antenna power, using stock **CommNet**.
 
 | Field | Notes |
 |---|---|
 | Antenna type | Transmit, Relay, Either |
 | Minimum / Maximum antenna power (0 = no limit) | Antenna power as shown in the part info |
 
-**Good to know:** with **RemoteTech** installed, Contract Configurator replaces this check with RemoteTech's. A
-contract using this node is exported to load **only in games without RemoteTech**. For RemoteTech games use
-[RemoteTech: Has Antenna](Nodes-RemoteTech#remotetech-has-antenna). A contract can't use both.
+**Good to know:** with **RemoteTech** installed, Contract Configurator replaces this check with RemoteTech's. A contract using this node is exported to load **only in games without RemoteTech**. For RemoteTech games use [RemoteTech: Has Antenna](Nodes-RemoteTech#remotetech-has-antenna). A contract can't use both.
 
 ---
 
@@ -79,10 +69,11 @@ contract using this node is exported to load **only in games without RemoteTech*
 
 *(CB)* The vessel has at least (and optionally at most) a number of **seats**.
 
-**Example:** *Kerbin Station Core*: "Room for 6 Crew", minimum 6. *Mun Rescue Expedition*: at least 3 seats, so
-there's room for the rescued Kerbal.
+**Example:** *Kerbin Station Core*: "Room for 6 Crew", minimum 6. *Mun Rescue Expedition*: at least 3 seats, so there's room for the rescued Kerbal.
 
-**Related:** [Vessel Has Astronauts](Nodes-Kerbals#vessel-has-astronauts) (who's actually aboard)
+### Related
+
+[Vessel Has Astronauts](Nodes-Kerbals#vessel-has-astronauts) (who's actually aboard)
 
 ---
 
@@ -104,8 +95,7 @@ there's room for the rescued Kerbal.
 
 ## Test Velocity
 
-*Stock.* Faster or slower than a speed, **surface** or **orbital** (greater/less than only). Velocity relative to a
-chosen body isn't supported.
+*Stock.* Faster or slower than a speed, **surface** or **orbital** (greater/less than only). Velocity relative to a chosen body isn't supported.
 
 **Example:** *First Flight*-style aviation: "Flying above 200 m/s surface speed".
 
@@ -119,28 +109,23 @@ chosen body isn't supported.
 |---|---|---|
 | Staging fails the contract | on | Off: only this objective becomes incomplete |
 
-**Example:** "Single-stage to orbit": No Staging plus Reach Orbit in an All Of (same vessel), or No Staging left
-unconnected so it applies throughout.
+**Example:** "Single-stage to orbit": No Staging plus Reach Orbit in an All Of (same vessel), or No Staging left unconnected so it applies throughout.
 
 ---
 
 ## Not That Vessel
 
-*(CB)* The vessel must **not** be the one picked under **Must not be**. For example, a "visiting ship" objective where
-the ship can't be the station itself.
+*(CB)* The vessel must **not** be the one picked under **Must not be**. For example, a "visiting ship" objective where the ship can't be the station itself.
 
-**Good to know:** Contract Configurator logs a harmless "unexpected attribute 'vessel'" warning for this objective;
-the check works. Contract Vessels with *Different from the other contract vessels* on add these checks for you.
+**Good to know:** Contract Configurator logs a harmless "unexpected attribute 'vessel'" warning for this objective; the check works. Contract Vessels with *Different from the other contract vessels* on add these checks for you.
 
 ---
 
 ## Part Docking / Undocking
 
-*Stock.* Two vessels are **docked**. Both must be specific vessels: Contract Vessels, spawned vessels, or the
-player's vessel and one of those. Undocking isn't supported.
+*Stock.* Two vessels are **docked**. Both must be specific vessels: Contract Vessels, spawned vessels, or the player's vessel and one of those. Undocking isn't supported.
 
-**Example:** "Dock the supply ship with Kerbin Station": docking between Contract vessel *Supply Ship* and Contract
-vessel *Kerbin Station*.
+**Example:** "Dock the supply ship with Kerbin Station": docking between Contract vessel *Supply Ship* and Contract vessel *Kerbin Station*.
 
 **Errors:** docking two ports of the same vessel; a vessel that isn't specific (e.g. Any/Active Vessel on both sides).
 
@@ -156,11 +141,11 @@ vessel *Kerbin Station*.
 | Celestial body | |
 | Test conditions (shown to the player) | E.g. "Test while flying above 18 km" |
 
-**The test conditions text is only shown to the player; it isn't checked.** To enforce conditions, add them as
-objectives before the Part Test, e.g. Reach Altitude 18 km → Part Test. The *Part Test - Flea* template is the simple
-version: just the part and a note saying "Run the test while landed on Kerbin".
+**The test conditions text is only shown to the player; it isn't checked.** To enforce conditions, add them as objectives before the Part Test, e.g. Reach Altitude 18 km → Part Test. The *Part Test - Flea* template is the simple version: just the part and a note saying "Run the test while landed on Kerbin".
 
-**Related:** [Experimental Part](Nodes-Actions-and-Effects#experimental-part), to lend the part if it isn't researched yet
+### Related
+
+[Experimental Part](Nodes-Actions-and-Effects#experimental-part), to lend the part if it isn't researched yet
 
 ---
 
@@ -168,8 +153,7 @@ version: just the part and a note saying "Run the test while landed on Kerbin".
 
 *Stock.* The vessel is **recovered** at home.
 
-**Example:** *Recover a Lost Probe*: Spawn Vessel (a probe core in orbit) docked at Start → Vessel Recovery of
-that spawned vessel.
+**Example:** *Recover a Lost Probe*: Spawn Vessel (a probe core in orbit) docked at Start → Vessel Recovery of that spawned vessel.
 
 ---
 
@@ -185,17 +169,16 @@ that spawned vessel.
 
 ## Vessel Lost (Fail)
 
-*Stock* (the Mission Builder's *Vessel Destroyed* node, renamed). Only works as a **failure condition**:
-Start → Vessel Lost (Fail) (a specific vessel), marked as a **Fail** end node, means "fail the contract if this
-vessel is destroyed". Restricting it to a location isn't supported.
+*Stock* (the Mission Builder's *Vessel Destroyed* node, renamed). Only works as a **failure condition**: Start → Vessel Lost (Fail) (a specific vessel), marked as a **Fail** end node, means "fail the contract if this vessel is destroyed". Restricting it to a location isn't supported.
 
-**Related:** [Failure branches](Advanced-Failure-and-Timing#failure-branches)
+### Related
+
+[Failure branches](Advanced-Failure-and-Timing#failure-branches)
 
 ---
 
 ## Destroy Target
 
-*(CB)* A vessel **spawned by this contract** (picked under *Target vessel*) is destroyed. Use it for "clear the
-debris" or target-practice contracts.
+*(CB)* A vessel **spawned by this contract** (picked under *Target vessel*) is destroyed. Use it for "clear the debris" or target-practice contracts.
 
 **Example:** Spawn Vessel "Old Satellite" in orbit (docked at Start) → Destroy Target "Old Satellite".

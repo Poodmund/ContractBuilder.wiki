@@ -1,11 +1,14 @@
-What the export actually produces, how to read it, and how to dig into problems. You never *need* this page to build
-contracts, but it makes you much better at debugging them, and it's the bridge to writing Contract Configurator
-configs by hand.
+What the export actually produces, how to read it, and how to dig into problems. You never *need* this page to build contracts, but it makes you much better at debugging them, and it's the bridge to writing Contract Configurator configs by hand.
 
-**Contents:** [What gets written](#what-gets-written) · [Reading a generated contract](#reading-a-generated-contract) ·
-[How the graph maps to Contract Configurator](#how-the-graph-maps-to-contract-configurator) ·
-[Loading without a restart](#loading-without-a-restart) · [The export report](#the-export-report) ·
-[Debugging tools](#debugging-tools) · [Going further](#going-further)
+**Contents:**
+
+- [What gets written](#what-gets-written)
+- [Reading a generated contract](#reading-a-generated-contract)
+- [How the graph maps to Contract Configurator](#how-the-graph-maps-to-contract-configurator)
+- [Loading without a restart](#loading-without-a-restart)
+- [The export report](#the-export-report)
+- [Debugging tools](#debugging-tools)
+- [Going further](#going-further)
 
 ---
 
@@ -21,17 +24,13 @@ GameData\ContractBuilder\Contracts\
     └── Ships\*.craft                 craft used by Spawn Vessel nodes
 ```
 
-- That's the default export folder. A Contract Group node's **Folder in GameData** (e.g. `MyContractPack/Contracts`)
-  puts the contract folders and the group file there instead, and the craft paths in the `.cfg` follow it.
+- That's the default export folder. A Contract Group node's **Folder in GameData** (e.g. `MyContractPack/Contracts`) puts the contract folders and the group file there instead, and the craft paths in the `.cfg` follow it.
 - **`<Name>`** is the title with spaces and punctuation removed. The contract type is `CB_<Name>`.
 - The `.cfg` starts with a comment saying it was generated and that **edits are lost on the next export**.
-- Contracts that use SCANsat, RemoteTech or Kerbalism are written as `CONTRACT_TYPE:NEEDS[...]`, with a comment
-  saying so, so ModuleManager skips them in games without the mod.
-- The group file is only rewritten when its content changes. The last export that uses a group decides its display
-  name, agency and limits.
+- Contracts that use SCANsat, RemoteTech or Kerbalism are written as `CONTRACT_TYPE:NEEDS[...]`, with a comment saying so, so ModuleManager skips them in games without the mod.
+- The group file is only rewritten when its content changes. The last export that uses a group decides its display name, agency and limits.
 
-Your **project** (what you edit) is separate, in `<KSP>\ContractBuilder\<project>\`, in the Mission Builder's own
-format.
+Your **project** (what you edit) is separate, in `<KSP>\ContractBuilder\<project>\`, in the Mission Builder's own format.
 
 ---
 
@@ -82,9 +81,7 @@ CONTRACT_TYPE
 
 (Comments after `//` added here for explanation.)
 
-**Naming:** parameters and behaviours are named `S01_...`, `S02_...` in the order they were made, from the node names;
-requirements `R01_...`. Other parts of the contract refer to these names (e.g. a message "when `S03_LandontheMun` is
-completed").
+**Naming:** parameters and behaviours are named `S01_...`, `S02_...` in the order they were made, from the node names; requirements `R01_...`. Other parts of the contract refer to these names (e.g. a message "when `S03_LandontheMun` is completed").
 
 > 📷 **Screenshot – `hood-cfg-side-by-side.png`:** A small contract's graph in the editor next to its exported `.cfg`
 > in a text editor, with matching parts highlighted.
@@ -115,12 +112,9 @@ The full node-by-node table is in the repository: [docs/MAPPING.md](https://gith
 
 ## Loading without a restart
 
-KSP normally reads configs only at startup. On export, the Contract Builder puts the new `CONTRACT_TYPE` (and its
-group) straight into the game's in-memory config database and asks Contract Configurator to reload its contracts, the
-same step it runs after ModuleManager at startup. So exports show up in the running game.
+KSP normally reads configs only at startup. On export, the Contract Builder puts the new `CONTRACT_TYPE` (and its group) straight into the game's in-memory config database and asks Contract Configurator to reload its contracts, the same step it runs after ModuleManager at startup. So exports show up in the running game.
 
-- **The very first export** in an install needs a restart: Contract Configurator has to see the Contract Builder's
-  group at startup once.
+- **The very first export** in an install needs a restart: Contract Configurator has to see the Contract Builder's group at startup once.
 - A `NEEDS[...]` contract is only loaded live if those mods are installed.
 - If live loading fails, the export window says so; restart KSP to load the contract.
 - Contracts already **offered** or **accepted** keep the version they were created with.
@@ -137,8 +131,7 @@ same step it runs after ModuleManager at startup. So exports show up in the runn
 | **Warning** | Exported, but something was left out or may not behave as drawn (e.g. "Removing funds when ... can't be exported") |
 | **Note** | How something was translated (e.g. "Exported as All Of with the same vessel", "Orbit converted to Ap ... Pe ...") |
 
-Read the notes at least once for each new kind of contract you build; they're the quickest way to learn how the
-translation works.
+Read the notes at least once for each new kind of contract you build; they're the quickest way to learn how the translation works.
 
 ---
 
@@ -148,8 +141,7 @@ translation works.
 
 - Lists every contract type, grouped by contract group, with load errors in red.
 - Expand a contract to see its requirements and whether each is met in the current game.
-- Contract Configurator's own debug options (see its documentation) let you force-offer or complete contracts in a
-  test save, which is a big time saver when testing chains.
+- Contract Configurator's own debug options (see its documentation) let you force-offer or complete contracts in a test save, which is a big time saver when testing chains.
 
 **`KSP.log`** (in the KSP folder):
 
@@ -157,18 +149,12 @@ translation works.
 - Contract Configurator logs load errors with the contract's name. Search for `CB_<Name>`.
 - Harmless: "unexpected attribute 'vessel'" for `IsNotVessel` (see [FAQ](Troubleshooting-and-FAQ#problems-in-game)).
 
-**The `.cfg` itself:** when the contract does something surprising, look at what was exported. Is the objective inside
-a `VesselParameterGroup`? Does the behaviour trigger on the parameter you expected? Is a requirement where you thought?
+**The `.cfg` itself:** when the contract does something surprising, look at what was exported. Is the objective inside a `VesselParameterGroup`? Does the behaviour trigger on the parameter you expected? Is a requirement where you thought?
 
 ---
 
 ## Going further
 
-- **Hand-editing:** the `.cfg` is yours to change for experiments, but the next export overwrites it. If you need
-  something the Contract Builder can't do, copy the exported file to your own mod folder, rename the contract
-  (`name = ...`), and maintain it by hand from then on.
-- **Learning Contract Configurator:** exporting a template and reading the result is a quick way to learn the format.
-  The Contract Configurator wiki documents every parameter, behaviour and requirement:
-  <https://github.com/jrossignol/ContractConfigurator/wiki>.
-- **Contributing:** the converter lives in `src/ContractBuilder.Core/MissionConverter.cs`; which nodes are allowed is
-  in `NodeSupport.cs`. Issues and pull requests are welcome at <https://github.com/Poodmund/ContractBuilder>.
+- **Hand-editing:** the `.cfg` is yours to change for experiments, but the next export overwrites it. If you need something the Contract Builder can't do, copy the exported file to your own mod folder, rename the contract (`name = ...`), and maintain it by hand from then on.
+- **Learning Contract Configurator:** exporting a template and reading the result is a quick way to learn the format. The Contract Configurator wiki documents every parameter, behaviour and requirement: <https://github.com/jrossignol/ContractConfigurator/wiki>.
+- **Contributing:** the converter lives in `src/ContractBuilder.Core/MissionConverter.cs`; which nodes are allowed is in `NodeSupport.cs`. Issues and pull requests are welcome at <https://github.com/Poodmund/ContractBuilder>.

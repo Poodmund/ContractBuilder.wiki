@@ -1,8 +1,6 @@
-Objectives about **science** and **resources**. **Category: Resources and Science.** Nodes marked *(CB)* are added
-by the Contract Builder.
+Objectives about **science** and **resources**. **Category: Resources and Science.** Nodes marked *(CB)* are added by the Contract Builder.
 
-The part and tech *effects* in this category (Unlock Part, Unlock Tech, Experimental Part) are on
-[Actions and Effects](Nodes-Actions-and-Effects).
+The part and tech *effects* in this category (Unlock Part, Unlock Tech, Experimental Part) are on [Actions and Effects](Nodes-Actions-and-Effects).
 
 | Node | In one line |
 |---|---|
@@ -27,16 +25,13 @@ The part and tech *effects* in this category (Unlock Part, Unlock Tech, Experime
 
 - "Crew report from Mun orbit": Experiment `crewReport`, Situation `InSpaceLow`, body Mun.
 - "Bring back a surface sample from Minmus": `surfaceSample`, `SrfLanded`, Minmus, **Received**.
-- *Biome Field Report*: a crew report landed on Kerbin, with **Use Variables** docked setting the biome to a biome
-  variable ("a Kerbin biome with science left").
+- *Biome Field Report*: a crew report landed on Kerbin, with **Use Variables** docked setting the biome to a biome variable ("a Kerbin biome with science left").
 
 **Good to know:**
 
-- On airless bodies, "flying" situations don't exist: FlyingLow/FlyingHigh become InSpaceLow/InSpaceHigh (with a
-  note in the export report). Situations that are impossible (splashed on a body with no ocean) are errors.
+- On airless bodies, "flying" situations don't exist: FlyingLow/FlyingHigh become InSpaceLow/InSpaceHigh (with a note in the export report). Situations that are impossible (splashed on a body with no ocean) are errors.
 - Science counts from **any vessel** (it isn't tied to one vessel).
-- With **Kerbalism**, experiments run over time and are transmitted gradually; Kerbalism reports completed science
-  to the game in the normal way, so this objective still works.
+- With **Kerbalism**, experiments run over time and are transmitted gradually; Kerbalism reports completed science to the game in the normal way, so this objective still works.
 
 > 📷 **Screenshot – `node-science-experiment.png`:** The Science Experiment pane with an experiment, situation and
 > biome selected, and Deployed/Received visible.
@@ -45,8 +40,7 @@ The part and tech *effects* in this category (Unlock Part, Unlock Tech, Experime
 
 ## Vessel Has Resource
 
-*(CB)* The vessel carries at least (and optionally at most) an amount of a resource, or has that much **tank
-capacity** for it.
+*(CB)* The vessel carries at least (and optionally at most) an amount of a resource, or has that much **tank capacity** for it.
 
 | Field | Default | Notes |
 |---|---|---|
@@ -62,8 +56,7 @@ capacity** for it.
 - *Space Hotel*: "20,000 Electric Charge".
 - "A fuel depot": Capacity, LiquidFuel, min 10000.
 
-**Tip:** to make sure ore was mined *there* and not loaded on the pad, put the check **after** the landing in the
-chain, and consider adding a **New Vessel** check at launch.
+**Tip:** to make sure ore was mined *there* and not loaded on the pad, put the check **after** the landing in the chain, and consider adding a **New Vessel** check at launch.
 
 ---
 
