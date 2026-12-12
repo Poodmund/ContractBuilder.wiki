@@ -10,10 +10,12 @@ Vessel actions (Spawn Vessel, Destroy Vessel, Change Vessel Ownership, Give Craf
 | [Vessel Crew Capacity](#vessel-crew-capacity) *(CB)* | Has a number of seats |
 | [Vessel Type](#vessel-type) *(CB)* | Is set to a type (station, relay, probe...) |
 | [Vessel Mass](#vessel-mass) | Heavier or lighter than a mass |
-| [Test Velocity](#test-velocity) | Faster or slower than a speed |
+| [Flight Conditions](Nodes-Location-and-Orbit#flight-conditions) *(CB)* | Altitude, speed, rate of climb, g-force and delta-v, all at once (described on Location and Orbit) |
+| [Test Velocity](#test-velocity) | Faster or slower than a speed (older projects; use Flight Conditions) |
 | [No Staging](#no-staging) *(CB)* | Must not stage |
 | [Not That Vessel](#not-that-vessel) *(CB)* | Must not be a particular vessel |
-| [Part Docking / Undocking](#part-docking--undocking) | Two vessels are docked |
+| [Docking](#docking) *(CB)* | The vessel docks with another vessel |
+| [Part Docking / Undocking](#part-docking--undocking) | Two docking ports are docked (older projects; use Docking) |
 | [Part Test](#part-test) *(CB)* | Run a part's "Run Test" action |
 | [Vessel Recovery](#vessel-recovery) | The vessel is recovered |
 | [Vessel Destroyed (objective)](#vessel-destroyed-objective) *(CB)* | The vessel is destroyed, e.g. an impactor |
@@ -79,7 +81,7 @@ Vessel actions (Spawn Vessel, Destroy Vessel, Change Vessel Ownership, Give Craf
 
 ## Vessel Type
 
-*(CB)* The vessel is set to a type in its rename dialog: Ship, Station, Base, Lander, Probe, Relay, Rover, Plane.
+*(CB)* The vessel is set to a type in its rename dialog: Ship, Station, Base, Lander, Probe, Relay, Rover, Plane. **EVA** is a Kerbal on EVA (e.g. "Go on EVA" inside an All Of with the same vessel).
 
 **Example:** "Set as a Relay" on each satellite of a network; "A Plane" for an aviation contract.
 
@@ -96,6 +98,8 @@ Vessel actions (Spawn Vessel, Destroy Vessel, Change Vessel Ownership, Give Craf
 ## Test Velocity
 
 *Stock.* Faster or slower than a speed, **surface** or **orbital** (greater/less than only). Velocity relative to a chosen body isn't supported.
+
+**Older projects only:** the Contract Builder no longer offers this node in the sidebar ([Flight Conditions](Nodes-Location-and-Orbit#flight-conditions) does more). Projects and templates that already use it still open and export as before.
 
 **Example:** *First Flight*-style aviation: "Flying above 200 m/s surface speed".
 
@@ -121,13 +125,26 @@ Vessel actions (Spawn Vessel, Destroy Vessel, Change Vessel Ownership, Give Craf
 
 ---
 
+## Docking
+
+*(CB)* The vessel **docks** with the vessel picked under **Docks with**. You pick vessels, not docking ports (any port will do), so Contract Vessels work as well as spawned vessels and your vessel. Both must be specific vessels.
+
+| Field | Notes |
+|---|---|
+| Vessel | One of the two vessels |
+| Docks with | The other vessel |
+
+**Example:** "Dock the supply ship with Kerbin Station": Vessel = Contract vessel *Supply Ship*, Docks with = Contract vessel *Kerbin Station*.
+
+**The docked vessel:** to make objectives about the vessel the two make once docked (e.g. "the station, now with its new module, reaches a higher orbit"), add a [Contract Vessel](Nodes-Contract-Setup#contract-vessel) with *Identified by* **Docking** and pick this objective as its *Docking objective*. Objectives after the docking can then pick it.
+
+**Errors:** both sides are the same vessel; a vessel that isn't specific (e.g. Any/Active Vessel); the docked-vessel Contract Vessel is also one of the two vessels docking, or two Contract Vessels pick the same docking.
+
+---
+
 ## Part Docking / Undocking
 
-*Stock.* Two vessels are **docked**. Both must be specific vessels: Contract Vessels, spawned vessels, or the player's vessel and one of those. Undocking isn't supported.
-
-**Example:** "Dock the supply ship with Kerbin Station": docking between Contract vessel *Supply Ship* and Contract vessel *Kerbin Station*.
-
-**Errors:** docking two ports of the same vessel; a vessel that isn't specific (e.g. Any/Active Vessel on both sides).
+*Stock, older projects only.* Two docking **ports** (parts picked on the vessels' craft) are docked. The Contract Builder no longer offers it in the sidebar: it needs parts picked on a craft, so it can't be used with Contract Vessels. Use [Docking](#docking). Projects that already use it still open and export (docked only; undocking isn't supported).
 
 ---
 

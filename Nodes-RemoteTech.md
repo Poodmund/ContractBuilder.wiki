@@ -10,6 +10,8 @@
 | [Requires: RemoteTech Coverage](#requires-remotetech-coverage) | Requirement | Offer while the coverage of a body is within a range |
 | [Requires: RemoteTech Active Range](#requires-remotetech-active-range) | Requirement | Offer once the network's active antennas reach a body |
 
+The requirements below also have the options every requirement has (*Custom text*, *Part of group*, *Check while active*, and *Invert* where Contract Configurator allows it): see [Fields every requirement has](Nodes-Requirements#fields-every-requirement-has).
+
 **Stock CommNet or RemoteTech?** In a RemoteTech game, the stock [Vessel Has Antenna](Nodes-Vessel#vessel-has-antenna) is replaced by RemoteTech's check. Contracts using **Vessel Has Antenna** load only *without* RemoteTech; contracts using **RemoteTech: Has Antenna** load only *with* it. Don't use both in one contract.
 
 ---

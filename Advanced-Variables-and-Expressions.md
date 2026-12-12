@@ -6,6 +6,7 @@ Stock contracts feel fresh because they pick a **different body, biome or place*
 - [Where variables can be used](#where-variables-can-be-used)
 - [Choosing values](#choosing-values)
 - [Repeat values and missing values](#repeat-values-and-missing-values)
+- [Repeating an objective](#repeating-an-objective)
 - [Generic titles](#generic-titles)
 - [Random positions](#random-positions)
 - [Counters](#counters)
@@ -37,13 +38,18 @@ In the exported config, each variable is a `DATA` node (or `DATA_EXPAND` for *On
 | Where | How |
 |---|---|
 | **Texts**: title, description, synopsis, notes, completion message, Objective Options texts | Type `@/name` |
-| **Body dropdowns** in Contract Builder nodes (Reach Orbit, requirements, Contract Settings' target body...) | Pick **Variable: name** from the list |
-| **Stock nodes** (Landed, Orbit, SOI Reached, Science Experiment...) | Dock **Use Variables** with the body or biome variable |
+| **Body and biome dropdowns** in Contract Builder nodes (Reach Orbit, Collect Science, requirements, Contract Settings' target body...) | Pick **Variable: name** from the list |
+| **Stock nodes** (Landed, Orbit, SOI Reached...) | Dock **Use Variables** with the body or biome variable |
 | **Positions** on Go To, Fly Through, landed Spawn Kerbal | Dock **Use Variables** with latitude/longitude Number variables |
 | **Other variables** (Expression mode) | `@/name` inside the expression. Variables are worked out in dependency order; loops are an error |
 | **Requires: Expression** | `@/name` inside the expression |
+| **Contract rewards and penalties** (Contract Settings) | Type the variable's name, or an expression such as `payment * 2`; see [Variables in rewards](#variables-in-rewards) |
+| **Vessel pickers** (any objective's Vessel, Docking's Docks with, Visit Location's Near vessel...) | Vessel variables are listed as **Variable: name** |
+| **Kerbals** (Spawn Kerbal, and everything that names the spawned Kerbal) | A [Spawn Options](Nodes-Actions-and-Effects#spawn-options) node's **Kerbal from a variable**; see [Kerbal variables](#kerbal-variables) |
 
-Numeric settings on objectives (altitudes, amounts, rewards) can't use variables in the editor.
+Expressions can also use the contract's own settings by their Contract Configurator names, e.g. `@/targetBody`, `@/rewardFunds` or `@/advanceFunds` (for a payment worked out from the contract's advance).
+
+Numeric settings on objectives (altitudes, amounts, Objective Options rewards) can't use variables in their own fields. Use Objective Options' **Contract Configurator values** instead: e.g. `minPeA = @/targetBody.AtmosphereAltitude() + 5000` or `rewardFunds = @/pay * 2` replaces that setting on export. See [Objective Options](Nodes-Logic-and-Flow#contract-configurator-values).
 
 ---
 
@@ -84,12 +90,128 @@ Numeric settings on objectives (altitudes, amounts, rewards) can't use variables
 | None | Values may repeat |
 | NotWhileActive | Not the same value as a copy of this contract that's currently offered or active |
 | NeverRepeat | Never a value used before by this contract |
+| NotWhileActiveInGroup | Not the same value as **any contract of the group** that's offered or active and has a variable **of the same name** |
+| NeverRepeatInGroup | Never a value used before by any contract of the group with a variable of the same name |
 
-With a **repeatable** contract, NotWhileActive gives "one body at a time"; NeverRepeat gives "each body once".
+With a **repeatable** contract, NotWhileActive gives "one body at a time"; NeverRepeat gives "each body once". The *InGroup* settings do the same across a [Contract Group](Nodes-Contract-Setup#contract-group): give the variable the **same name in every contract** of the group (e.g. `site` in a biome survey and a biome landing), and no two of them pick the same biome at once.
 
 With Repeat values set, presets and *OneOf* lists are exported with Contract Configurator's `SelectUnique()` instead of `Random()`, so it picks among the values not used yet rather than picking at random and then rejecting a repeat. If you write your own **Expression** for a variable with Repeat values set, end it with `.SelectUnique()` rather than `.Random()` for the same reason.
 
 **No value:** if a variable can't find a value (no body left that's orbited-but-not-landed), the contract **isn't offered**. Fill in **Requirement text** to make this visible in Mission Control as a requirement (e.g. "There is a body you have orbited but not landed on").
+
+---
+
+## Group variables
+
+Set a Contract Variable's **Belongs to** to **Group** and it's shared by every contract in the contract's group: one value for the whole group, defined once.
+
+- Use it in texts and dropdowns exactly like any variable (`@/name`, *Variable: name*). The export writes it into the group file and points the contract at it (`@<group>:name` in the `.cfg`).
+- Other contracts of the group can use it too: give them a Contract Variable of the same name, also set to Group. A variable defined differently by two contracts of the group gives a warning, and the latest export's version wins.
+- It's worked out **once, when KSP loads**, before any game is loaded. So it can't use presets or anything that depends on the player's progress, can't be *OneContractEach*, and can't use Repeat values. Fixed values and expressions are what it's for; *OneOf* and *Range* pick once per game session.
+- A group variable can only use other group variables.
+
+**Example:** a Mun Program group with a group variable `payment` (WholeNumber, Fixed `25000`): every contract's description says `Pays @/payment funds`, and changing it in one place changes it for the whole program.
+
+**Variables only change what they're used in.** A variable in a text only changes the text. To pay it too, use it in the reward as well: see [Variables in rewards](#variables-in-rewards).
+
+---
+
+## Variables in rewards
+
+The six rewards and penalties in **Contract Settings** (Reward: funds / science / reputation, Advance funds, Penalty: funds / reputation) take a **number**, a **Number or WholeNumber variable's name**, or an **expression** using variables:
+
+| You type | Exported as | Meaning |
+|---|---|---|
+| `25000` | `rewardFunds = 25000` | A fixed amount, as before |
+| `payment` | `rewardFunds = @/payment` | The variable's value (a group variable becomes `@<group>:payment`) |
+| `payment * 2` | `rewardFunds = @/payment * 2` | Contract Configurator works it out when the contract is offered |
+| `@/payment + 5000` | as typed | `@/` is optional |
+
+Funds from Change Funds actions are added on top: `(@/payment) + 10000`.
+
+**Example: a different payment each time.** A WholeNumber variable `pay` (Range 20000 to 40000), Reward: funds `pay`, and a description `This job pays @/pay funds.`: the text and the actual reward always match.
+
+Errors: a reward using a variable that isn't a number (e.g. a body), or text that's neither a number nor uses a variable.
+
+---
+
+## Kerbal variables
+
+A **Kerbal** variable is a **new made-up Kerbal**, different every time the contract is offered: the way to make **repeatable rescue contracts**.
+
+| Field | Notes |
+|---|---|
+| Type | **Kerbal** |
+| Value | **Preset** (a new Kerbal, below) or **Expression** (e.g. `NewKerbal(Female)`) |
+| Kerbal: gender | Random, Male, Female |
+| Kerbal: trait | Any, Pilot, Engineer, Scientist, Tourist |
+
+**Using it in a rescue:**
+
+1. Add a **Spawn Kerbal** as usual, picking **any** Kerbal from the Contract Kerbals list. That Kerbal is only a **stand-in**.
+2. Add a **Spawn Options** node (Spawnable) with Spawn node = that Spawn Kerbal and **Kerbal from a variable** = your Kerbal variable.
+3. Build the rest with the stand-in as usual: Kerbal Recovery of the stand-in, Vessel Has Astronauts naming them, texts like `Rescue Lodrin Kerman`, or `@/stranded`.
+
+On export, the contract spawns the variable's Kerbal, and **every mention of the stand-in's name** (objectives and texts) becomes `@/stranded`. Each offer then has a new Kerbal with a new name.
+
+**Good to know:** a Kerbal variable can't belong to a group. A made-up one (Preset) can't use Repeat values (it's new every time); one picked by an Expression from the roster can, e.g. so two offers don't pick the same Kerbal. The stand-in Kerbal is never spawned, so don't use them for anything else in the contract.
+
+---
+
+## Vessel variables
+
+A **Vessel** variable is **one of the player's existing vessels**, picked when the contract is offered; the contract is only offered if one matches. Use it for resupply runs, crew rotations, upgrades or "bring a science lab to your station" contracts.
+
+| Field | Notes |
+|---|---|
+| Type | **Vessel** |
+| Value | **Preset** (the filters below) or **Expression** (e.g. `AllVessels().Where(v => v.CrewCount() > 2).Random()`) |
+| Vessel: type | Any (any of the player's own kinds: station, base, ship, lander, rover, probe, relay, plane), or one type |
+| Vessel: situation | Any, Orbiting, Landed, Splashed, LandedOrSplashed |
+| Vessel: at body | Any, a body, or a body variable |
+| Vessel: at least this many empty seats | e.g. 2 for a crew delivery |
+| Vessel: at least this many free docking ports | e.g. 1 for a docking contract |
+| Repeat values | NotWhileActive: never two copies of the contract for the same vessel at once |
+
+**Using it:** vessel pickers list it as **Variable: name**, like a Contract Vessel. Objectives about it check **that** vessel (`vessel = @/name`), and other pickers (Docking's *Docks with*, Visit Location's *Near vessel*...) can point at it. Texts can name it: `Resupply @/station`.
+
+**Example: Station resupply.** Vessel variable `station` (Station, Orbiting, Kerbin, 1 free docking port, Repeat values NotWhileActive). A Contract Vessel `Supply Ship`; Docking (Supply Ship docks with Variable: station). Title `Resupply @/station`. Repeatable.
+
+**Good to know:** the filters only see what Contract Configurator can tell about a vessel; asteroids, debris, flags and Kerbals on EVA are left out by *Any*. A vessel variable can't belong to a group.
+
+---
+
+## Repeating an objective
+
+A variable is **one** value. To do an objective for **every** value in a list (each moon of Kerbin, every biome of the Mun), dock a **[Repeat for Each](Nodes-Logic-and-Flow#repeat-for-each)** node onto it instead. The list can come from the player's progress, like the body presets above, and the contract isn't offered while it's empty.
+
+In the `.cfg` the list is a hidden `DATA` value (`moonList`), and the objective gets an `ITERATOR` over it:
+
+```
+DATA
+{
+	type = List<CelestialBody>
+	moonList = @/moonBody.Children()
+	requiredValue = true
+	hidden = true
+}
+PARAMETER
+{
+	name = S01_Orbit_the_moons
+	type = ReachState
+	targetBody = @moon
+	title = Orbit @moon
+	ITERATOR
+	{
+		type = CelestialBody
+		moon = @/moonList
+	}
+}
+```
+
+Inside that objective, `@moon` (no slash) is the copy's own body. Elsewhere, `@/moonList` is the whole list.
+
+Other lists (science subjects, Kerbals, vessels, numbers, experiment situations) work the same way, from an expression, and Repeat for Each can be docked onto a logic group to repeat the whole group. Objectives inside a repeated group can use `@name` too: in the `.cfg` they reach it a level up (`@../name`), which the export writes for you.
 
 ---
 
@@ -213,4 +335,4 @@ Full reference: Contract Configurator's wiki, *Expressions* and the type pages (
 
 ### Related
 
-[Contract Variable](Nodes-Contract-Setup#contract-variable) · [Use Variables](Nodes-Contract-Setup#use-variables) · [Uncharted Landing walkthrough](Template-Walkthroughs#uncharted-landing-variables)
+[Contract Variable](Nodes-Contract-Setup#contract-variable) · [Use Variables](Nodes-Logic-and-Flow#use-variables) · [Repeat for Each](Nodes-Logic-and-Flow#repeat-for-each) · [Uncharted Landing walkthrough](Template-Walkthroughs#uncharted-landing-variables)

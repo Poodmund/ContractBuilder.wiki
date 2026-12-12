@@ -22,10 +22,10 @@ Contracts you make need **only Contract Configurator** to play, so you can share
 
 Every node you can place in the Contract Builder, grouped by what it's for. Each entry explains the node, its settings, an example, and the nodes it works with.
 
-- [Contract Setup](Nodes-Contract-Setup): Contract Settings, Contract Group, Objective Options, Contract Vessel, Contract Variable, Use Variables
+- [Contract Setup](Nodes-Contract-Setup): Contract Settings, Contract Group, Contract Vessel, Contract Variable, Custom Config
 - [Requirements](Nodes-Requirements): the **Requires:** nodes and Requirement Group, which decide when a contract is offered
-- [Logic, Flow and Timing](Nodes-Logic-and-Flow): Start and End nodes, All Of, Any Of, At Least N, At Most N, timers
-- [Location and Orbit](Nodes-Location-and-Orbit): landing, orbits, waypoints, orbit slots, flags, returning home
+- [Logic, Flow and Timing](Nodes-Logic-and-Flow): Start and End nodes, All Of, Any Of, At Least N, At Most N, None Of, timers, Custom Objective, and the add-ons Objective Options, Use Variables and Repeat for Each
+- [Location and Orbit](Nodes-Location-and-Orbit): landing, orbits, waypoints (Specify Waypoint, Visit Waypoint), orbit slots, flags, returning home
 - [Vessel](Nodes-Vessel): parts, antennas, vessel types, staging, docking, recovery, destruction
 - [Kerbals](Nodes-Kerbals): crew, passengers, recovery
 - [Resources and Science](Nodes-Resources-and-Science): science experiments, resources
@@ -39,6 +39,7 @@ For when the basics are comfortable:
 - [Vessel Tracking](Advanced-Vessel-Tracking): which vessel an objective is about, multi-vessel contracts, and vessels shared between contracts
 - [Variables and Expressions](Advanced-Variables-and-Expressions): contracts that change every time they're offered
 - [Contract Chains and Progression](Advanced-Contract-Chains): unlocking contracts with other contracts, tags, counters and groups
+- [Importing Contracts](Importing-Contracts): turning an existing Contract Configurator contract (yours, or from a contract pack) into a project
 - [Failure, Timing and Limits](Advanced-Failure-and-Timing): deadlines, failure conditions, "don't do this" limits, and objectives that must hold for a time
 - [Under the Hood](Advanced-Under-the-Hood): what the export writes, reading the generated config, and Contract Configurator's debug tools
 

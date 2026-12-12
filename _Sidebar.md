@@ -24,6 +24,7 @@
 - [Vessel Tracking](Advanced-Vessel-Tracking)
 - [Variables and Expressions](Advanced-Variables-and-Expressions)
 - [Contract Chains](Advanced-Contract-Chains)
+- [Importing Contracts](Importing-Contracts)
 - [Failure, Timing and Limits](Advanced-Failure-and-Timing)
 - [Under the Hood](Advanced-Under-the-Hood)
 

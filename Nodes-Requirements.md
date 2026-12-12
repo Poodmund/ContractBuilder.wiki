@@ -1,6 +1,6 @@
 **Category: Contract.** Requirements decide **when a contract is offered**. Contract Configurator only offers the contract while all of its requirements are met. Requirement nodes **don't need arrows**: place them anywhere on the canvas.
 
-> 📷 **Screenshot – `node-requirements-canvas.png`:** A contract with three requirement nodes sitting unconnected
+> **Screenshot Placeholder – `node-requirements-canvas.png`:** A contract with three requirement nodes sitting unconnected
 > below the main flow (Requires: Body Milestone, Requires: Tech Researched, Requires: Facility Level), with Mission
 > Control's "Requirements" list for the same contract inset.
 
@@ -60,7 +60,7 @@ Offered once something has been researched.
 
 | Field | Values |
 |---|---|
-| Check | **TechNode** (a tech tree node, e.g. `basicRocketry`), **PartResearched** (a part's tech, e.g. `mk1pod.v2`), **PartPurchased** (the part has been bought), **PartModule** (any part with a module, e.g. `ModuleDockingNode`), **PartModuleType** |
+| Check | **TechNode** (a tech tree node, e.g. `basicRocketry`), **PartResearched** (a part's tech, e.g. `mk1pod.v2`), **PartPurchased** (the part has been bought), **PartModule** (any part with a module is researched, e.g. `ModuleDockingNode`), **PartModuleType** (any part of a type is researched: `Antenna`, `Battery`, `Dock`, `Generator`, `Grapple`, `Wheel`), **PartModulePurchased** / **PartModuleTypePurchased** (the same, but the part must also be purchased; matters when Bypass Entry Purchase is off) |
 | ID(s) | Comma-separated; all must be met |
 
 **Example:** a docking contract that needs docking ports: Check `PartModule`, ID `ModuleDockingNode`.
@@ -146,7 +146,7 @@ Offered when the **Astronaut Complex** (the roster, not a vessel) has a number o
 
 **Example:** a long-duration mission that needs a level-3 scientist on the roster: Trait `Scientist`, Minimum experience `3`, At least `1`.
 
-**Don't confuse with:** [Vessel Has Astronauts](Nodes-Kerbals#vessel-has-astronauts), an *objective* about the crew *on a vessel*.
+**Don't confuse with:** [Astronauts Hired](Nodes-Kerbals#astronauts-hired), the same check as an *objective*, and [Vessel Has Astronauts](Nodes-Kerbals#vessel-has-astronauts), an *objective* about the crew *on a vessel*.
 
 ---
 
@@ -225,7 +225,7 @@ Groups can be members of other groups (nested). Requirements and groups that are
 2. Requires: Body Milestone (Landing, Mun), Part of group `EitherMoon`.
 3. Requires: Body Milestone (Landing, Minmus), Part of group `EitherMoon`.
 
-> 📷 **Screenshot – `node-requirement-group.png`:** The EitherMoon example: a Requirement Group and two Body
+> **Screenshot Placeholder – `node-requirement-group.png`:** The EitherMoon example: a Requirement Group and two Body
 > Milestone requirements with "Part of group: EitherMoon" visible in the pane.
 
 **Errors you might see:** a member naming a group that doesn't exist; two groups with the same name; a group with no members; groups nested in a loop.

@@ -9,6 +9,7 @@ After exporting, look in the export folder: `GameData\ContractBuilder\Contracts\
 ```
 GameData\ContractBuilder\Contracts\
 ├── CB_ContractGroup.cfg            ← the default group (or CB_Group_<name>.cfg for your own group)
+├── CB_GroupPart_<group>__<contract>.cbpart   ← Contract Builder working files; KSP ignores them
 ├── MunRescueExpedition\
 │   ├── MunRescueExpedition.cfg     ← the contract
 │   ├── export-report.txt           ← notes for you; harmless to include or leave out
@@ -22,9 +23,11 @@ Share:
 1. **Each contract's folder**, including its `Ships\` folder if it has one.
 2. **The group file** the contracts belong to: `CB_ContractGroup.cfg` for the default group, or `CB_Group_<name>.cfg` if you used a [Contract Group](Nodes-Contract-Setup#contract-group) node.
 
-**The group file is required.** Contract Configurator won't load a contract whose group isn't defined. Include it **once**: two copies of the same group would clash.
+**The group file is required.** Contract Configurator won't load a contract whose group isn't defined. Include it **once**: two copies of the same group would clash. With [nested groups](Nodes-Contract-Setup#contract-group), the child groups are inside their outermost group's file, so that one file covers them all (a child's own `CB_Group_<name>.cfg`, if left from before, is emptied and can be deleted).
 
-> 📷 **Screenshot – `share-explorer-folder.png`:** Windows Explorer showing `GameData\ContractBuilder\Contracts\` with
+The `.cbpart` files are the Contract Builder's working copies of each contract's group settings and group variables, used to rebuild the group files. KSP doesn't load them; leaving them out of a shared pack is fine, but keep them in your own copy.
+
+> **Screenshot Placeholder – `share-explorer-folder.png`:** Windows Explorer showing `GameData\ContractBuilder\Contracts\` with
 > a contract folder, its Ships folder and the group file, the files to share highlighted.
 
 ---

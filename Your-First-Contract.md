@@ -76,7 +76,7 @@ Arrows mean "then", so the player must land, then plant a flag, then return home
 
 ## Step 5: Pay a bonus for the flag
 
-1. From the **Contract** category, drag **Objective Options** onto the **Plant Flag** node and drop it so it **docks**
+1. From the **Utility** category, drag **Objective Options** onto the **Plant Flag** node and drop it so it **docks**
    underneath.
 2. Set **Reward: funds** to `15000` and **Message when completed** to `A flag on the Mun!`.
 

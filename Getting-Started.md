@@ -24,7 +24,7 @@ On the main menu, click **Contract Builder**, just under **Mission Builder**. If
 You'll be taken to the Contract Builder where you can create a new contract or open an existing one. The **Open** dialog has two tabs:
 
 - **My Contracts**: your own projects, saved in `<KSP>\ContractBuilder\` (separate from the Mission Builder's `Missions\` folder).
-- **Example Templates**: 48 ready-made contracts that ship with the mod. Open one to see how it's built. Saving it creates your own copy under My Contracts; the template itself never changes.
+- **Example Templates**: 52 ready-made contracts that ship with the mod. Open one to see how it's built. Saving it creates your own copy under My Contracts; the template itself never changes.
 
 ![The Open dialog showing the My Contracts and Example Templates tabs, with the Example Templates list visible.](images/start-open-dialog.png)
 
@@ -37,9 +37,10 @@ You'll be taken to the Contract Builder where you can create a new contract or o
 | **Title field** (top) | The contract's name. It's used as the contract's title in Mission Control and for the file names |
 | **Sidebar** (left) | Node categories. Drag a node onto the canvas to add it |
 | **Canvas** (middle) | Your contract: nodes connected by arrows |
-| **Settings pane** (right) | The selected node's settings. Many fields have tooltips; hover over them |
+| **Settings pane** (right) | The selected node's settings. Many fields have tooltips; hover over them. Fields that only matter for some choices appear when you make them (e.g. Visit Location's *Near vessel* only with Location NearVessel); values in hidden fields are kept |
 | **Contract Validation Report** | Lists every problem that would stop or change the export, and highlights the nodes concerned |
-| **Export Contract** (right of the Validation Report button) | Writes the contract and loads it into the game |
+| **Import Contract** (right of the Validation Report button) | Turns an existing Contract Configurator contract into a new project. See [Importing Contracts](Importing-Contracts) |
+| **Export Contract** (right of Import Contract) | Writes the contract and loads it into the game |
 
 The Contract Builder only offers nodes that can become part of a contract. Mission-only controls (test flight, scoring, the briefing window and so on) are hidden.
 
@@ -63,7 +64,7 @@ Every contract is built from four kinds of node. Keeping them apart in your head
 |---|---|---|
 | **Setup** | Describes the contract itself. Not connected to anything | Contract Settings, Contract Group, Contract Variable, Contract Vessel |
 | **Requirements** | Decide **when the contract is offered**. Not connected to anything | Requires: Body Milestone, Requires: Tech Researched |
-| **Objectives** | What the player must **do**. Connected with arrows | Orbit, Landed Vessel, Science Experiment, Visit Location |
+| **Objectives** | What the player must **do**. Connected with arrows | Orbit, Landed Vessel, Collect Science, Visit Location |
 | **Actions / effects** | Things that **happen** at a point in the contract | Spawn Kerbal, Message Inbox, Change Funds, Unlock Part |
 
 Two nodes are always there:

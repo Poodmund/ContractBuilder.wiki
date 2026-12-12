@@ -4,13 +4,47 @@ The part and tech *effects* in this category (Unlock Part, Unlock Tech, Experime
 
 | Node | In one line |
 |---|---|
-| [Science Experiment](#science-experiment) | Run (or bring back) a science experiment somewhere |
+| [Collect Science](#collect-science) *(CB)* | Run (or bring back) a science experiment somewhere |
+| [Science Experiment](#science-experiment) | The stock version (older projects; use Collect Science) |
 | [Vessel Has Resource](#vessel-has-resource) *(CB)* | Carry an amount of a resource, or have that much tank space |
 | [Resource Use Rate](#resource-use-rate) *(CB)* | Use or produce a resource at a rate |
 
 ---
 
+## Collect Science
+
+*(CB)* Collect science with an experiment, optionally on a body, in a biome or situation, and optionally bring the data home. Science from **any vessel** counts.
+
+The **Experiment**, **Celestial body** and **Biome** lists come from your game, so experiments, planets and biomes added by mods (Kerbalism, planet packs...) are offered when those mods are installed.
+
+| Field | Notes |
+|---|---|
+| Experiment | **Any**, or any experiment the game knows (shown as *title (id)*) |
+| Celestial body | **Any**, a body, or a body variable |
+| Biome | **Any**, a biome of the body picked above, or a biome variable. The list changes when you pick another body (and a fixed biome is cleared). The KSC's areas (Launch Pad, Runway...) appear when the game has loaded them |
+| Situation | **Any**, SrfLanded, SrfSplashed, FlyingLow, FlyingHigh, InSpaceLow, InSpaceHigh |
+| Collected | **Any**, **Surface** (landed or splashed) or **Space** (flying in the atmosphere doesn't count) |
+| Data must be | **CollectOnly** (running it is enough), **Recover**, **Transmit**, **RecoverOrTransmit**, or **Ideal** (recovered, or transmitted if that gives the full science) |
+
+**Examples:**
+
+- "Crew report from Mun orbit": `crewReport`, Mun, InSpaceLow.
+- "Bring back a surface sample from Minmus": `surfaceSample`, Minmus, SrfLanded, **Recover**.
+- "Transmit a temperature scan from anywhere on Duna's surface": `temperatureScan`, Duna, Collected **Surface**, **Transmit**.
+- "A crew report from a biome with science left": Biome set to a biome variable (preset *With science left*).
+
+**Good to know:**
+
+- A fixed biome needs a fixed body. With a body variable, use a biome variable instead.
+- On airless bodies, "flying" situations don't exist: FlyingLow/FlyingHigh become InSpaceLow/InSpaceHigh (with a note in the export report). Impossible situations (splashed on a body with no ocean) and a situation that contradicts *Collected* are errors.
+- An experiment or biome from a mod that's no longer installed stays in the project, marked *(not installed)* or *(not found)*.
+- With **Kerbalism**, experiments run over time and are transmitted gradually; Kerbalism reports completed science to the game in the normal way, so this objective still works.
+
+---
+
 ## Science Experiment
+
+**Older projects only:** the Contract Builder no longer offers this node in the sidebar ([Collect Science](#collect-science) does more). Projects and templates that already use it still open and export as before.
 
 *Stock.* Perform a science experiment, optionally in a situation, on a body, in a biome.
 
@@ -33,7 +67,7 @@ The part and tech *effects* in this category (Unlock Part, Unlock Tech, Experime
 - Science counts from **any vessel** (it isn't tied to one vessel).
 - With **Kerbalism**, experiments run over time and are transmitted gradually; Kerbalism reports completed science to the game in the normal way, so this objective still works.
 
-> 📷 **Screenshot – `node-science-experiment.png`:** The Science Experiment pane with an experiment, situation and
+> **Screenshot Placeholder – `node-science-experiment.png`:** The Science Experiment pane with an experiment, situation and
 > biome selected, and Deployed/Received visible.
 
 ---

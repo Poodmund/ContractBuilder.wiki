@@ -13,7 +13,7 @@ The export translates one into the other. This page explains the rules of that t
 |---|---|---|---|
 | **Setup** | Describes the contract | No | Contract Settings, Contract Group, Contract Variable, Contract Vessel |
 | **Requirement** | Decides **when the contract is offered** | No | Requires: Funds, Requires: Body Milestone |
-| **Objective** | Something the player must achieve | Usually | Orbit, Landed Vessel, Science Experiment |
+| **Objective** | Something the player must achieve | Usually | Orbit, Landed Vessel, Collect Science |
 | **Action / effect** | Something that **happens** | Placed in the flow | Spawn Kerbal, Change Funds, Message Inbox, Unlock Part |
 
 - Objectives become the contract's **parameters**: the lines with tick boxes in the player's contract window. 
@@ -29,7 +29,7 @@ The export translates one into the other. This page explains the rules of that t
 
 This becomes three objectives that must be completed **in order**.
 
-**Passed steps stay passed.** Every step of a chain except the last **locks** once it completes, similar to node behaviour in the Mission Builder. Landing and then taking off to fly home doesn't undo "Landed". If a step really must stay true until the end, dock an [Objective Options](Nodes-Contract-Setup#objective-options) node onto it and set **Once complete** to **Keep updating**. This is useful when you need more than 1 objective to be met simultaneously i.e., speed and altitude.
+**Passed steps stay passed.** Every step of a chain except the last **locks** once it completes, similar to node behaviour in the Mission Builder. Landing and then taking off to fly home doesn't undo "Landed". If a step really must stay true until the end, dock an [Objective Options](Nodes-Logic-and-Flow#objective-options) node onto it and set **Once complete** to **Keep updating**. This is useful when you need more than 1 objective to be met simultaneously i.e., speed and altitude.
 
 ### Several arrows out of one node mean "one of these paths"
 
@@ -96,7 +96,7 @@ Some effects have their own rules: Unlock Part and Unlock Tech only ever happen 
 
 ## End nodes, success and failure
 
-Any node can be made an **end node** in its node settings, ending the contract with **Success** or **Fail**.
+Any step of the flow (an objective, or an action on a path) can be made an **end node** in its node settings, ending the contract with **Success** or **Fail**. Setup, requirement and logic-group nodes, docked nodes and whole-contract rules can't.
 
 - **Success**: reaching it completes the objective chain/contract. A contract whose last node has no arrows onward also succeeds when that node completes.
 - **Fail**: a branch that can only lead to a Fail end node becomes a **contract-wide failure condition**. A typical one is Start → **Kerbal Killed** (marked Fail): "if this Kerbal dies, the contract fails".

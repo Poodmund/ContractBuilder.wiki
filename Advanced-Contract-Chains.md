@@ -47,7 +47,7 @@ CB_MunProgram1  ──►  CB_MunProgram2  ──►  CB_MunProgram3
 
 Each contract after the first has **Requires: Contract** → Completed, ByName, the previous contract. Add *Wait after completion* (e.g. 10 days) for breathing room between chapters.
 
-> 📷 **Screenshot – `adv-chain-requires-contract.png`:** The Requires: Contract pane in contract 2, set to Completed,
+> **Screenshot Placeholder – `adv-chain-requires-contract.png`:** The Requires: Contract pane in contract 2, set to Completed,
 > ByName, `CB_MunProgram1`, Wait after completion 10.
 
 **Tip:** put the chapter number in the title ("Mun Program 2: Boots on the Ground") so the internal names sort and read clearly.

@@ -65,11 +65,15 @@ Start ──► Time Since Accepted (> 30 days) ──► [Fail end]
 
 - The branch's first node holds **exactly one** test.
 - After it, only **action** nodes (messages, Change Counter, Change Funds to add a penalty...), leading to the Fail end.
-- Supported failure tests: **Kerbal Killed**, **Vessel Lost (Fail)**, and **time** tests (Time Since Accepted, Time Since Node) with *greater than*.
+- Failure tests: **Kerbal Killed**, **Vessel Lost (Fail)**, **time** tests (Time Since Accepted, Time Since Node) with *greater than*, and **any other objective**: the contract fails if it's ever completed ("Start → Landed Vessel (Kerbin) → Fail": don't land on Kerbin). Always True, Mission Clock and Countdown can't be used (they're met straight away, or are timers of their own).
 
-**Watching a vessel:** Vessel Lost (Fail) must watch a **specific** vessel: one the contract spawns, a Contract Vessel defined by an earlier objective, or a vessel from an earlier contract. "Your vessel" or a Contract Vessel that nothing has identified yet is an error (*"no earlier objective identifies it"*).
+**Actions on a Fail branch** (a message, Change Funds as a penalty...) happen only when **that** failure happens, so "Jeb died" and "Out of time" branches can each show their own message.
 
-**A failure branch from a later node** still applies from acceptance (the export notes this), except time tests: **Time Since Node** on a Fail branch starts its clock when *its* node completes. That gives "after landing, you have 3 days to get home":
+**Watching a vessel:** Vessel Lost (Fail) watches a **specific** vessel: one the contract spawns, a Contract Vessel or "your vessel" identified by an objective, or a vessel from an earlier contract. It counts once that vessel is identified (e.g. by the first objective flown with it). A vessel no objective identifies is an error (*"no objective identifies it"*).
+
+**Text and settings:** dock **Objective Options** onto the branch's first node to give the failure condition its own text (e.g. "without destroying your aircraft"), hide it, or set Contract Configurator values it has no field for, e.g. `vessel = @/craft` on Kerbal Killed (only Kerbals who were aboard that vessel count) or `countMax = 2`.
+
+**A failure branch from a later node** still applies from acceptance (the export notes this, and warns for other objectives: if it could already happen before that node, e.g. on the launch pad, the contract fails straight away), except time tests: **Time Since Node** on a Fail branch starts its clock when *its* node completes. That gives "after landing, you have 3 days to get home":
 
 ```
 Start ──► Land on the Mun ──► Return Home
@@ -77,26 +81,27 @@ Start ──► Land on the Mun ──► Return Home
                 └──► Time Since Node (Land on the Mun, > 3 days) ──► [Fail end]
 ```
 
-> 📷 **Screenshot – `adv-failure-branch.png`:** A graph with a Kerbal Killed → Fail branch from Start, and a Time
+> **Screenshot Placeholder – `adv-failure-branch.png`:** A graph with a Kerbal Killed → Fail branch from Start, and a Time
 > Since Node → Fail branch hanging off a landing, both Fail end nodes visible.
 
 ---
 
 ## Limits: "don't do this"
 
-**At Most N** (Utility) turns objectives into **limits**: completing more than N of its branches, by any vessel, at any time, fails the contract. With N = 0, none may happen.
+**None Of** (Utility) turns objectives into **rules**: completing any of its branches, by any vessel, at any time, fails the contract. **At Most N** is a **limit**: completing more than N of its branches fails the contract.
 
 ```
-Start ──► At Most 0 ──── Landed Vessel: Minmus ──► Land on the Mun ──► Return Home
+Start ──► None Of ──── Landed Vessel: Minmus ──► Land on the Mun ──► Return Home
 ```
 
-"Land on the Mun, and don't touch Minmus while this contract is running." At Most counts as done at once, so the contract carries straight on to its join (here, Land on the Mun).
+"Land on the Mun, and don't touch Minmus while this contract is running." None Of counts as done at once, so the contract carries straight on to its join (here, Land on the Mun).
 
 **Limits count every vessel, all the time.** Any craft landing on Minmus, even one on another mission, would fail this contract. Keep limits specific enough that the player won't break them by accident, and say what they are in the description.
 
 **Examples:**
 
-- "Keep the Mun's Twin Craters pristine": At Most 0 with Landed Vessel in that biome.
+- "Keep the Mun's Twin Craters pristine": None Of with Landed Vessel in that biome.
+- "Never go faster than 300 m/s": an unconnected **Flight Conditions** with Max speed `300` and **Fail the contract if not met** on (the conditions must hold from acceptance).
 - "Visit no more than two of these sites": At Most 2 with several Visit Location branches.
 
 **No Staging** (Vessel): the vessel must not stage. *Staging fails the contract* on (default) or off (only this objective fails).
@@ -114,6 +119,8 @@ Orbit Kerbin ──► Time Since Node (Orbit Kerbin, > 2 days) ──► Crew R
 ```
 
 They only wait: nothing else is checked during the wait. Time passes in the background (Space Center, other vessels, time warp all count).
+
+The node's time is stored as a fixed number of seconds. For a wait in days or years that follows the game's calendar (Kerbin or Earth time), dock **Objective Options** onto it and type the time in **Timer: duration**, e.g. `2d` or `1y`.
 
 ---
 
@@ -163,7 +170,8 @@ Contract Configurator scales funds and reputation by difficulty and target body,
 | "Once X is done, Y within N days" | Time Since Node (X, > N) on a Fail branch hanging off X |
 | "Don't let Jeb die" | Start → Kerbal Killed (Jeb) → Fail |
 | "Don't lose the station" | Start → Vessel Lost (Fail) (station) → Fail |
-| "Never do X" | At Most 0 with X as a branch |
+| "Never do X" | None Of with X as a branch, or Start → X → Fail |
+| "Always stay below/above..." | Unconnected Flight Conditions with Fail the contract if not met |
 | "Single stage" | No Staging |
 | "Stay N days" | Kerbalism: Crewed Stay (with Kerbalism) |
 | "Only while X is true" | A requirement with KeepChecking |

@@ -83,7 +83,7 @@ CONTRACT_TYPE
 
 **Naming:** parameters and behaviours are named `S01_...`, `S02_...` in the order they were made, from the node names; requirements `R01_...`. Other parts of the contract refer to these names (e.g. a message "when `S03_LandontheMun` is completed").
 
-> 📷 **Screenshot – `hood-cfg-side-by-side.png`:** A small contract's graph in the editor next to its exported `.cfg`
+> **Screenshot Placeholder – `hood-cfg-side-by-side.png`:** A small contract's graph in the editor next to its exported `.cfg`
 > in a text editor, with matching parts highlighted.
 
 ---
@@ -98,7 +98,7 @@ CONTRACT_TYPE
 | *Same vessel for all* | The group is wrapped in a `VesselParameterGroup` that `define`s (first time) or refers to (`vessel =`) the tracked vessel |
 | Contract Vessel | `VesselParameterGroup` with `define = <name>` the first time, `vessel = <name>` later; *different from the others* adds hidden `IsNotVessel` checks |
 | Unconnected objectives | Top-level `PARAMETER`s, completable any time |
-| Fail branch | A top-level failure parameter: `KerbalDeaths`, `VesselNotDestroyed`, or `Timer` with `failContract = true` |
+| Fail branch | A top-level failure parameter: `KerbalDeaths`, `VesselNotDestroyed`, `Timer` with `failContract = true`, or `None` around any other objective |
 | Action nodes | `BEHAVIOUR` nodes, triggered on `CONTRACT_ACCEPTED`, `PARAMETER_COMPLETED` (with `parameter = S0x_...`), `CONTRACT_SUCCESS` or `CONTRACT_FAILED` |
 | Change Funds after an objective | `rewardFunds` on that objective |
 | Requirements | `REQUIREMENT` nodes; Requirement Groups become `All`/`Any`/`AtLeast`/`AtMost` requirements |
@@ -129,7 +129,7 @@ KSP normally reads configs only at startup. On export, the Contract Builder puts
 |---|---|
 | **Error** | Can't be exported; the export stops |
 | **Warning** | Exported, but something was left out or may not behave as drawn (e.g. "Removing funds when ... can't be exported") |
-| **Note** | How something was translated (e.g. "Exported as All Of with the same vessel", "Orbit converted to Ap ... Pe ...") |
+| **Note** | How something was translated (e.g. "Exported as All Of with the same vessel", "Specific Orbit: the player must match this orbit ...") |
 
 Read the notes at least once for each new kind of contract you build; they're the quickest way to learn how the translation works.
 

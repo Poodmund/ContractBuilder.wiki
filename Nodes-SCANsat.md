@@ -8,6 +8,8 @@ A contract that uses **any** of these nodes is exported to load **only in games 
 | [Requires: SCANsat Coverage](#requires-scansat-coverage) | Requirement | Offer while a body's coverage is within a range |
 | [Requires: SCANsat Location Scanned](#requires-scansat-location-scanned) | Requirement | Offer once a spot has been scanned |
 
+The requirements below also have the options every requirement has (*Custom text*, *Part of group*, *Check while active*, and *Invert* where Contract Configurator allows it): see [Fields every requirement has](Nodes-Requirements#fields-every-requirement-has).
+
 **Scan types:** AltimetryLoRes, AltimetryHiRes, Biome, Anomaly, AnomalyDetail, VisualLoRes, VisualHiRes, ResourceLoRes, ResourceHiRes.
 
 ---
@@ -26,7 +28,7 @@ A body is scanned with a scan type to a coverage percentage. **Scans by any vess
 
 **Several scans:** put several Scan Coverage nodes under an **All Of** with *Same vessel for all* **off** (scanning doesn't need one vessel). See *SCANsat - Duna Survey*.
 
-> 📷 **Screenshot – `scansat-duna-graph.png`:** The *SCANsat - Duna Survey* template graph: All Of with three Scan
+> **Screenshot Placeholder – `scansat-duna-graph.png`:** The *SCANsat - Duna Survey* template graph: All Of with three Scan
 > Coverage branches, and the Requirement Group (Any Of) with three Requires: SCANsat Coverage nodes on the left.
 
 ---

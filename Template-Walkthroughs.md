@@ -1,6 +1,6 @@
-The Contract Builder ships with **48 example templates** (Open → **Example Templates**). Each is a complete contract you can open, study, export and play. Saving one makes **your own copy** under My Contracts; the template itself never changes, so experiment freely.
+The Contract Builder ships with **52 example templates** (Open → **Example Templates**). Each is a complete contract you can open, study, export and play. Saving one makes **your own copy** under My Contracts; the template itself never changes, so experiment freely.
 
-This page walks through the templates that teach the most, roughly from simple to advanced, and ends with a table of all 48.
+This page walks through the templates that teach the most, roughly from simple to advanced, and ends with a table of all 52.
 
 > **Templates for mods** (SCANsat, RemoteTech, Kerbalism) are only listed when that mod is installed.
 
@@ -130,13 +130,13 @@ Start ──► Land on @/target ──► Return Home
 
 ![The Contract Variable pane for `target` (Body, Preset, Orbited not landed on) next to the Use Variables node docked onto the landing.](images/walk-uncharted-variable.png)
 
-**Related:** [Contract Variable](Nodes-Contract-Setup#contract-variable), [Use Variables](Nodes-Contract-Setup#use-variables), [Variables and Expressions](Advanced-Variables-and-Expressions)
+**Related:** [Contract Variable](Nodes-Contract-Setup#contract-variable), [Use Variables](Nodes-Logic-and-Flow#use-variables), [Variables and Expressions](Advanced-Variables-and-Expressions)
 
 ---
 
 ## Biome Field Report and Moon Flyby: more variables
 
-**Biome Field Report:** a **Biome** variable `site` (preset **With science left**, on Kerbin). A Science Experiment (crew report, landed on Kerbin) has **Use Variables** docked: biome `@/site`. The title is `Biome Field Report: @/site`.
+**Biome Field Report:** a **Biome** variable `site` (preset **With science left**, on Kerbin). A **Collect Science** objective (crew report, landed on Kerbin, recovered or transmitted) has its **Biome** set to `@/site`, picked from the Biome list, where variables are listed too. The title is `Biome Field Report: @/site`.
 
 **Moon Flyby:** a variable `moon` set to **One contract each** with the values `Mun, Minmus`. One project becomes **two contracts**, "Moon Flyby: Mun" and "Moon Flyby: Minmus", each offered and completed separately. SOI Reached has Use Variables: body `@/moon`.
 
@@ -185,6 +185,101 @@ It appears once three satellites are up, without referring to the Weather Satell
 ```
 Start ──► Spawn Kerbal: Lodrin (stranded, orbit) ──► Bring Lodrin Home (Kerbal Recovery)
 ```
+
+---
+
+## Kerbin Moons Tour: repeating objectives over a list
+
+One vessel orbits every moon of Kerbin, and any vessel takes a temperature scan in space near each one.
+
+| Node | Settings | Purpose |
+|---|---|---|
+| Contract Variable `moons` | Other, `List<CelestialBody>`, Expression `HomeWorld().Children()` | The moons, worked out when the contract is offered (so planet packs work too) |
+| Contract Variable `moonCount` | WholeNumber, Expression `@/moons.Count()` | |
+| Contract Settings | Reward funds `15000 * moonCount`, tag `moon-tour` | The reward grows with the number of moons; the tag is what Minmus Prospecting Survey looks for |
+| Requires: Expression | `HomeWorld().Children().Count() > 0` | Only offered when there are moons |
+
+```
+Start ──► Orbit Each Moon  [Repeat for Each: Bodies, Expression @/moons, SameVessel, "Orbit @moon"]
+      ──► Scan Each Moon   [Repeat for Each: the same list, AnyVessel, "Temperature scan in space near @moon"]
+      ──► Dialog Box (Wernher, thumbs up)
+```
+
+- **SameVessel** makes one vessel do every copy, like a grand tour; **AnyVessel** makes each copy its own objective.
+- **Rewards:** Objective Options on the SameVessel objective pay once; on the AnyVessel objective they pay for each moon.
+
+## Minmus Prospecting Survey: waypoints and timers
+
+An orbital survey picks out a random landing zone; three survey sites appear around it once you get there.
+
+```
+Start [Dialog Box briefing] ──► Survey Minmus from Orbit (Orbital Survey)
+      ──► Reach the Landing Zone (Visit Waypoint)
+      ──► At Least N (2 of 3, same vessel) [Objective Options: +10,000 funds]
+             ├─ Survey Site A (Visit Waypoint)
+             ├─ Survey Site B
+             └─ Survey Site C
+      ──► Drill 50 Units of Ore ──► Dialog Box
+```
+
+- **Specify Waypoint** nodes (unconnected): *Landing Zone* is Random on Minmus, shown after the orbital survey; the three sites are RandomNear the landing zone (1.5 to 4 km), shown after *Reach the Landing Zone*.
+- **Countdown** (unconnected): 120 days from the next launch. Docked onto it: Objective Options with *Docked actions happen when it* **Fails**, and a Dialog Box "Out of time", which only appears if time runs out.
+- **Mission Clock** (unconnected): starts when the landing zone is reached and stops when the Ore is drilled, so the player sees their time on the surface.
+- **Reward:** `60000 + siteBonus`, where `siteBonus` is a WholeNumber variable, Range 10,000 to 25,000.
+- **Requirements:** a Requirement Group (Any Of) holding Requires: Contract (ByTag `moon-tour`) and Requires: Body Milestone (Landing, Minmus): offered after the Kerbin Moons Tour **or** a Minmus landing. Plus Requires: Funds (50,000).
+
+## Orbital Salvage: spawned vessels and docking
+
+The old relay satellite KR-7 drifts in a 250 km orbit. Launch a tug, meet it, dock with it and bring it home.
+
+| Node | Settings | Purpose |
+|---|---|---|
+| Spawn Vessel *Derelict KR-7* | Creator Built, from the craft in the template's `Ships\VAB` folder, 250 km orbit | Docked onto Start, so it appears when the contract is accepted |
+| Spawn Options (KR-7) | Belongs to NotPlayer, type Probe | A derelict the player can't control yet |
+| Spawn Vessel *Loose Fuel Tank* | Player Built, same orbit a little ahead | |
+| Spawn Options (fuel tank) | Just this part `fuelTankSmallFlat`, NotPlayer, type Debris | No craft file needed |
+| Experimental Part | `dockingPort2`, taken back when the contract ends | Lends the Clamp-O-Tron for the job |
+| Contract Vessel *Salvage Tug* | This contract | The player's tug |
+| Contract Vessel *Salvage Stack* | Identified by Docking: *Dock with KR-7* | The tug and KR-7 once docked |
+
+```
+Start ──► All Of "Launch a salvage tug" (Salvage Tug)
+             ├─ New Vessel
+             ├─ A Docking Port      (Vessel Has Parts, ModuleDockingNode)
+             └─ An Engineer Aboard  (Vessel Has Astronauts)
+      ──► Rendezvous with KR-7 (Test Distance, Salvage Tug to KR-7, under 100 m) [Change Vessel Ownership: KR-7 is yours]
+      ──► Dock with KR-7 (Docking, Salvage Tug with KR-7)
+      ──► Bring KR-7 Home (Return Home, Salvage Stack) [Unlock Part: GrapplingDevice]
+      ──► Message Inbox
+```
+
+- **Change Vessel Ownership** happens at the rendezvous, so the player can switch to KR-7 and point its docking port at the tug.
+- **Optional bonus:** *Deorbit the Loose Fuel Tank* (Destroy Target), unconnected, with Objective Options → Optional, +15,000 funds.
+- **Failure:** Start → *Salvage Tug Lost* (Vessel Lost, Salvage Tug), marked as a **Fail** end, with Objective Options text "Don't lose the salvage tug".
+
+## KSC Air Race: a course of gates
+
+Fly three gates off the KSC coast, make a low pass and land at the KSC or the Island Airfield. Repeatable, with a new course each time.
+
+```
+Start ──► None Of "Race rules"
+             ├─ Climb above 3,000 m (Flight Conditions)
+             └─ Ditch in the Sea (Splashed Vessel)
+      ──► Fly Through Gate 1 (Visit Waypoint, 300 m)
+      ──► All Of "Fly the course without staging" (same vessel)
+             ├─ Gate 2 ──► Gate 3 ──► Low Pass (Flight Conditions: under 100 m above the terrain, 150 m/s or faster)
+             └─ No Staging [Objective Options: Once complete KeepUpdating]
+      ──► Any Of "Land at the KSC or the Island Airfield"
+             ├─ Land at the KSC (Visit Location, known place, must be landed)
+             └─ Land at the Island Airfield
+      ──► Dialog Box (the pilot's portrait: Picture CrewMember)
+```
+
+- **Gates:** *Gate 1* is Fixed at 800 m. *Gate 2* is RandomNear *Gate 1* (4 to 7 km) at `Random(600, 1500)` m, shown after Gate 1 is passed; *Gate 3* the same from Gate 2.
+- **None Of** is a rule, not a step: it counts as done straight away, and doing any of its branches, with any vessel, fails the contract.
+- **No Staging** in the All Of only starts watching after Gate 1, so the player can stage to start their engines on the runway. *KeepUpdating* keeps it watching once it's complete.
+- **Countdown** (0.2 days, about 70 minutes, from the next launch) and **Mission Clock** *Race Time* (from the next launch to completion), both unconnected.
+- **Requires: Career Record** RunwayLanding.
 
 ---
 
@@ -272,6 +367,7 @@ Return to Kerbin ──► Recover Jedmund on Kerbin ──► Change Counter (m
 | Inner Planets Landing Tour | Landings in either order with one crewed vessel |
 | Island Airfield Landing | Visit Location (known place) |
 | KSC Aerial Survey | Visit Location (random spots near a place) |
+| KSC Air Race | Waypoints near each other, None Of, No Staging, Flight Conditions, Any Of, Countdown, Mission Clock |
 | KSC Flyover | Fly Through, Go to |
 | Keostationary Orbit | Reach Orbit with Ap/Pe limits, Vessel Type |
 | Kerbalism - Beyond the Heliopause | Radiation Zone (heliopause) |
@@ -283,16 +379,19 @@ Return to Kerbin ──► Recover Jedmund on Kerbin ──► Change Counter (m
 | Kerbin Beach Biome Study | Biome science, All Of with *Same vessel* off, per-step rewards |
 | Kerbin CommSat Network | Contract Vessels, Orbit Slot, nested All Of |
 | Kerbin Molniya Satellite | Reach Generated Orbit, All Of (new vessel, antenna, batteries) |
+| Kerbin Moons Tour | Repeat for Each over an Other (list) variable, per-copy rewards, Requires: Expression |
 | Kerbin Station Core | A Contract Vessel other contracts can use |
 | Kerbin Station Resupply | An earlier contract's vessel, Test Distance |
 | Minmus Ore Delivery | Vessel Has Resource, chains |
 | Minmus Outpost | The same for a landed base |
+| Minmus Prospecting Survey | Waypoints, At Least N, Countdown with a failure message, Mission Clock, Requirement Group |
 | Moon Flyby | One contract each |
 | Mun Flyby Tour | Carry Passengers (3 tourists), SOI Reached |
 | Mun Orbital Station | An All Of build list: seats, docking port, orbit, vessel type |
 | Mun Rescue Expedition | **Almost everything** |
 | Mun Site Survey | Visit Location (random spot on a body) |
-| Mun Surface Science | Science Experiment |
+| Mun Surface Science | Collect Science |
+| Orbital Salvage | Spawn Options, Docking, Contract Vessel by docking, Change Vessel Ownership, Destroy Target, Experimental Part |
 | Part Test - Flea | Part Test |
 | Plant a Flag on Minmus | Plant Flag |
 | Recover a Lost Probe | Spawn Vessel, Vessel Recovery |

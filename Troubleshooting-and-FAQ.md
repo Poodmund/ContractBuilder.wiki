@@ -23,14 +23,14 @@ Work through these in order.
 6. **Group limits:** a Contract Group with *Max. at once* 1 won't offer a second contract of the group while one is active.
 7. **Variables:** a contract whose variable can't find a value (e.g. "a body orbited but not landed on" when there isn't one) isn't offered.
 
-> 📷 **Screenshot – `faq-cc-debug-requirements.png`:** The Alt+F10 window with a `CB_` contract expanded and one
+> **Screenshot Placeholder – `faq-cc-debug-requirements.png`:** The Alt+F10 window with a `CB_` contract expanded and one
 > requirement shown as not met.
 
 ---
 
 ## Export errors and what they mean
 
-Errors stop the export. **Contract Validation Report** lists them and highlights the nodes. The most common:
+Errors stop the export. **Contract Validation Report** lists them and highlights the nodes. Its **Copy Text** button (and the one on the export result) copies the whole report to the clipboard, ready to paste into a bug report or forum post. The most common:
 
 ### Flow and structure
 
@@ -66,6 +66,10 @@ See [Advanced: Vessel Tracking](Advanced-Vessel-Tracking).
 | *'Less than' time limits can only be exported as a failure branch* | For "within N days", use a **Countdown** or the Contract Settings deadline; or put Time Since Node on a Fail branch |
 | *Only 'more than N seconds' time tests can be used as a failure condition* | Use greater-than |
 | *Failure branches must start with a node holding exactly one test* / *...more than one test or several paths* | A Fail branch is one test (plus optional actions) only |
+| *This failure condition is watched from the moment the contract is accepted...* | A Fail branch hanging off a later step still watches from acceptance. Fine if it can't happen before then; otherwise rethink it |
+| *'Fail the contract if not met' is a rule for the whole contract...* | Only use it on a Flight Conditions node with no arrows. For "fail if X happens later", use a Fail branch |
+| *'Hidden until it's the next step' only applies to objectives connected in order* | The objective isn't a step in a chain; remove the option |
+| *'...' is marked as an End node, but it's a setup node / a requirement / a logic group / docked...* | Untick **End node** on that node and tick it on the last step of the path instead (for a logic group: the node its branches join, or later) |
 | *'Equal to' comparisons for continuous values can't be exported* | Use greater than / less than (altitude, speed, mass...) |
 
 See [Advanced: Failure, Timing and Limits](Advanced-Failure-and-Timing).
@@ -76,7 +80,8 @@ See [Advanced: Failure, Timing and Limits](Advanced-Failure-and-Timing).
 |---|---|
 | *Orbit test uses an open (escape) orbit* / *periapsis is below the surface* | Reshape the orbit, or use Reach Orbit (situation Escaping for escapes) |
 | *Only 'closer than' distance tests can be exported* | Turn "further than" around, or use a Fail branch |
-| *Undocking tests aren't supported* | Use Part Docking (docked) only |
+| *Undocking tests aren't supported* | Use Docking (or Part Docking set to docked) |
+| *'...' is never identified: no objective is about it* | A Contract Vessel is only ever the *other* vessel of a Docking, Test Distance or Connected to Vessel test, so the contract never learns which craft it is. Add an objective about it first (e.g. New Vessel or Reach Orbit with that vessel picked) |
 | *Kerbal Recovery needs a specific Kerbal* | Pick a Kerbal from Contract Kerbals |
 | *Spawning a Kerbal part-way through... (only at the start)* | Connect Spawn Kerbal straight after Start |
 | *Spawning '...' on a launch pad or runway isn't supported* | Spawn it landed elsewhere, or in orbit |
@@ -105,7 +110,7 @@ Warnings and notes **don't stop the export**. They tell you something was adjust
 - *Removing funds when 'X' is completed can't be exported* → objectives can only pay. Use a penalty in Contract Settings instead.
 - *Unlocking parts happens when the contract is completed, not at this point* → Unlock Part / Unlock Tech always happen at completion.
 - *X has no atmosphere, so 'FlyingLow' was changed to 'InSpaceLow'* → science situations on airless bodies.
-- *Orbit converted to Ap ... Pe ... (from 90% accuracy). Check this matches your intent.* → the stock Orbit node becomes apoapsis/periapsis ranges; check the numbers, or use Reach Orbit for exact limits.
+- *Specific Orbit: the player must match this orbit ... within 10% (from 90% accuracy)* → the orbit you drew is shown in the player's map and must be matched that closely; lower the accuracy for more leeway, or use Reach Orbit for loose limits.
 - *This spawn is reachable from several branches; it happens on the first one only.*
 
 Everything is also written to `export-report.txt` in the contract's folder.
@@ -170,7 +175,7 @@ Requirements: [Requires: Contract](Nodes-Requirements#requires-contract), [Requi
 The Contract Settings **deadline**, or a **Countdown** node. See [Failure, Timing and Limits](Advanced-Failure-and-Timing).
 
 **Can a contract pick a different body or location each time?**
-Yes: [Contract Variable](Nodes-Contract-Setup#contract-variable) and [Use Variables](Nodes-Contract-Setup#use-variables).
+Yes: [Contract Variable](Nodes-Contract-Setup#contract-variable) and [Use Variables](Nodes-Logic-and-Flow#use-variables).
 
 **Does a timed objective (e.g. "stay 30 days") need the player to stay in that vessel?**
 No. Durations count in game time, in the background, even at the Space Center or during time warp.
